@@ -1,8 +1,13 @@
 // The Categorias screen: the categories, how many expenses each has, and a form to add one.
+// The list shows the categories by name, A to Z, ignoring case and accents (pt-BR); the
+// stored order (used by Despesas, Metas and the expense form's select) stays untouched.
 import { escapeHtml } from '../format.js';
+
+const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' });
 
 export function renderCategories(root, store) {
   const count = (id) => store.expenses().filter((e) => e.categoryId === id).length;
+  const categories = [...store.categories()].sort(byName);
 
   root.innerHTML = `
     <header class="page-head"><div><h1>Categorias</h1><p class="muted">Como suas despesas são agrupadas</p></div></header>
@@ -15,7 +20,7 @@ export function renderCategories(root, store) {
     </form>
 
     <ul class="card category-list" data-testid="category-list">
-      ${store.categories().map((c) => `<li data-testid="category-row">
+      ${categories.map((c) => `<li data-testid="category-row">
         <span class="dot" style="background:${c.color}"></span>
         <span class="grow">${escapeHtml(c.name)}</span>
         <span class="muted">${count(c.id)} despesa${count(c.id) === 1 ? '' : 's'}</span>
