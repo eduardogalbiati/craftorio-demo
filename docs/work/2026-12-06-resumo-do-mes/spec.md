@@ -1,9 +1,10 @@
 ---
 item: 2026-12-06-resumo-do-mes
 stage: spec
-status: draft
+status: signed off
 date: 2026-12-06
 translation: spec.pt-BR.md
+approver: Eduardo Galbiati
 ---
 
 # Spec: Month summary
