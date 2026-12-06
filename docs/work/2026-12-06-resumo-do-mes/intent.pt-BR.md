@@ -48,7 +48,7 @@ Com o item pronto, o dono consegue conferir, no app publicado e com os dados de 
 - **Sem backend:** o app é um site estático no GitHub Pages; tudo roda no navegador.
 - **Processo:** a mudança passa por pull request para `main` com a CI verde e sai numa tag de release `vX.Y.Z` com uma entrada no `CHANGELOG.md`.
 - **Suposição:** nenhuma dependência nova em produção; o projeto não tem nenhuma hoje (só `vite`, `vitest` e `jsdom` como dependências de desenvolvimento).
-- **Suposição:** não há prazo além da próxima release.
+- **Hipótese, não confirmada:** não se conhece nenhum prazo; nada do que foi consultado (os documentos deste item, `CHANGELOG.md`, `.craftorio/project.yaml`) define uma data ou liga o item a uma release específica. Se o dono tiver um prazo, ele substitui esta linha.
 
 ## Perguntas em aberto
 

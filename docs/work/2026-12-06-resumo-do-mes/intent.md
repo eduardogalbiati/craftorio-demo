@@ -48,7 +48,7 @@ Once this item is done, the owner can check, in the deployed app and with the sa
 - **No backend:** the app is a static site on GitHub Pages; everything runs in the browser.
 - **Process:** the change goes through a pull request to `main` with CI green and ships in a release tag `vX.Y.Z` with a `CHANGELOG.md` entry.
 - **Assumption:** no new runtime dependency; the project has none today (only `vite`, `vitest` and `jsdom` as dev dependencies).
-- **Assumption:** there is no deadline other than the next release.
+- **Hypothesis, not confirmed:** no deadline is known; nothing consulted (this item's documents, `CHANGELOG.md`, `.craftorio/project.yaml`) sets a date or ties the item to a given release. If the owner has a deadline, it replaces this line.
 
 ## Open questions
 
