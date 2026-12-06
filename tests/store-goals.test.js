@@ -57,7 +57,7 @@ describe('store goals', () => {
     expect(store.goal('food')).toBe(900);
   });
 
-  it.each([[''], [0], [-1], ['abc'], [NaN], [Infinity]])('refuses the amount %j and saves nothing', (amount) => {
+  it.each([[''], [0], [-1], ['abc'], [NaN], [Infinity], ['0.004']])('refuses the amount %j and saves nothing', (amount) => {
     const storage = memoryStorage();
     const store = createStore(storage);
     expect(() => store.setGoal('home', amount)).toThrow(ZERO_MSG);

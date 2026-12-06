@@ -62,7 +62,7 @@ describe('goal arithmetic', () => {
 
   it('drops zero and infinite amounts and keeps decimals', async () => {
     const { validGoals } = await load();
-    const goals = { food: 0, leisure: Infinity, transport: 25.5 };
+    const goals = { food: 0, leisure: Infinity, transport: 25.5, home: 0.004 };
     expect(validGoals(goals, SEED.categories)).toEqual({ transport: 25.5 });
   });
 });
