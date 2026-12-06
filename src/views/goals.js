@@ -2,9 +2,7 @@
 // (ok / near / over), and the categories without a goal under "Sem meta", each with a form to set one.
 // A goal row's "Alterar" swaps its buttons for the same form, filled with the current goal.
 import { escapeHtml, formatMoney, monthLabel } from '../format.js';
-import { goalPercent, goalRemaining, goalStatus, monthSpent, validGoals } from '../goals.js';
-
-const STATUS_TEXT = { ok: 'Dentro da meta', near: 'Perto do limite', over: 'Acima da meta' };
+import { STATUS_TEXT, goalPercent, goalRemaining, goalStatus, monthSpent, validGoals } from '../goals.js';
 
 function goalForm(category, { value = '', submit, cancel = false }) {
   const name = escapeHtml(category.name);

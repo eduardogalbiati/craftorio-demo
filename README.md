@@ -18,7 +18,8 @@ npm run build   # dist/, served by GitHub Pages
 - `src/app.js`: the side menu and the hash router. A new screen is one entry in `ROUTES` and one file in `src/views/`.
 - `src/store.js`: categories, expenses and monthly goals per category in `localStorage`, seeded with sample data.
 - `src/goals.js`: goal arithmetic with no DOM (month spent, status ok / near / over, percentage, valid goals).
-- `src/views/`: one file per screen (Despesas, Categorias, Metas). Metas shows each goal with a progress bar and lets you set, change or remove a goal.
+- `src/summary.js`: the month summary with no DOM (spent per category in whole cents, largest first, goal status, a `Sem categoria` row for expenses of missing categories, and the total).
+- `src/views/`: one file per screen (Despesas, Categorias, Metas, Resumo). Metas shows each goal with a progress bar and lets you set, change or remove a goal. Resumo is read only: the month spent per category with its goal status and the month total, built from `src/summary.js`.
 - `tests/`: one test file per module or screen.
 
 ## Flow

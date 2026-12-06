@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y.z] - YYYY-MM-DD` section per release, with `### Added`, `### Changed` and `### Fixed` under it. The documents portal reads these headings.
 
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- Resumo: a read-only screen with what was spent on each category in the current month, largest first, the goal status of each category with a goal (same words and colours as Metas), a "Sem categoria" row for expenses of a missing category, and a month total that matches Despesas.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added

@@ -19,6 +19,9 @@ export function goalStatus(spent, goal) {
   return 'ok';
 }
 
+// The words for each status, shared by Metas and Resumo so the two screens never drift apart.
+export const STATUS_TEXT = { ok: 'Dentro da meta', near: 'Perto do limite', over: 'Acima da meta' };
+
 // The share of the goal spent, rounded down: 64 of 70 is 91.
 export function goalPercent(spent, goal) {
   return Math.floor((cents(spent) * 100) / cents(goal));
