@@ -10,7 +10,7 @@ translation: intent.pt-BR.md
 
 ## Problem
 
-The person who tracks their expenses in the app cannot see, anywhere, how much they spent in each category this month: Despesas shows only the month's total, Metas adds up only the categories that have a goal, and Categorias counts expenses without amounts. Now that Metas has shipped (0.2.0), the gap is visible: a category without a goal disappears from every subtotal.
+Since Metas shipped (0.2.0), the person who tracks their expenses in the app sees a category without a goal drop out of every subtotal, because no screen shows how much they spent in each category this month: Despesas shows only the month's total, Metas adds up only the categories that have a goal, and Categorias counts expenses without amounts.
 
 With the sample data, December 2026 looks like this:
 

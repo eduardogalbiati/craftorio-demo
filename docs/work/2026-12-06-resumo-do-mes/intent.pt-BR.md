@@ -10,7 +10,7 @@ source: intent.md
 
 ## Problema
 
-A pessoa que controla seus gastos no app não consegue ver, em lugar nenhum, quanto gastou em cada categoria no mês: Despesas mostra só o total do mês, Metas soma só as categorias que têm meta e Categorias conta despesas sem mostrar valores. Agora que Metas foi publicada (0.2.0), a lacuna ficou visível: uma categoria sem meta some de todos os subtotais.
+Desde que Metas foi publicada (0.2.0), a pessoa que controla seus gastos no app vê uma categoria sem meta sumir de todos os subtotais, porque nenhuma tela mostra quanto ela gastou em cada categoria no mês: Despesas mostra só o total do mês, Metas soma só as categorias que têm meta e Categorias conta despesas sem mostrar valores.
 
 Com os dados de exemplo, dezembro de 2026 fica assim:
 
