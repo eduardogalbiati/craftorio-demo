@@ -40,7 +40,9 @@ export function monthSummary({ categories, expenses, goals }, month) {
   const valid = validGoals(goals, categories);
   const ids = new Set(categories.map((c) => c.id));
 
-  const all = categories.map((c) => row(c, monthSpent(expenses, c.id, month), total, valid[c.id] ?? null));
+  // Own keys only: an id like 'constructor' must not read Object.prototype.
+  const goalOf = (id) => (Object.hasOwn(valid, id) ? valid[id] : null);
+  const all = categories.map((c) => row(c, monthSpent(expenses, c.id, month), total, goalOf(c.id)));
   const orphan = list.filter((e) => !ids.has(e.categoryId)).reduce((sum, e) => sum + e.amount, 0);
   const spentRows = all.filter((r) => cents(r.spent) > 0);
   if (cents(orphan) > 0) spentRows.push(row(UNCATEGORIZED, orphan, total, null));
