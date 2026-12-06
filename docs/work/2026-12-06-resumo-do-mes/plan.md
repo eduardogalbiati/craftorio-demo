@@ -1,9 +1,10 @@
 ---
 item: 2026-12-06-resumo-do-mes
 stage: plan
-status: draft
+status: accepted
 date: 2026-12-06
 translation: plan.pt-BR.md
+approver: Eduardo Galbiati
 ---
 
 # Plan: Month summary

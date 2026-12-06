@@ -1,9 +1,10 @@
 ---
 item: 2026-12-06-resumo-do-mes
 stage: plan
-status: draft
+status: accepted
 date: 2026-12-06
 source: plan.md
+approver: Eduardo Galbiati
 ---
 
 # Plano: Resumo do mês
