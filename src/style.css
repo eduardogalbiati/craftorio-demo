@@ -67,6 +67,7 @@ section:first-of-type > .section-title { margin-top: 0; }
 .goal-status .dot { background: var(--accent); }
 .goal-status[data-status='near'] { color: var(--ink); font-weight: 600; }
 .goal-status[data-status='near'] .dot { background: var(--warning); }
+.goal-status[data-status='over'] { color: var(--danger); font-weight: 600; }
 .goal-status[data-status='over'] .dot { background: var(--danger); }
 .over-label { color: var(--danger); font-weight: 600; }
 .goal-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }

@@ -73,7 +73,7 @@ export function renderGoals(root, store, ctx, editing = null) {
     </header>
 
     <section aria-labelledby="com-meta">
-      <h2 class="section-title" id="com-meta">Com meta</h2>
+      <h2 class="section-title" id="com-meta">Categorias com meta</h2>
       ${withGoal.length === 0
         ? '<p class="empty card" data-testid="no-goals">Nenhuma meta definida.</p>'
         : `<ul class="goal-list" data-testid="goal-list">${withGoal.map((c) => goalRow(c, goals[c.id], spentOf(c.id), editing === c.id)).join('')}</ul>`}
