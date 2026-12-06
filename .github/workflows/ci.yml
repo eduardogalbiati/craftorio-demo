@@ -20,3 +20,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Documents portal builds (no private paths or tokens in docs/work)
+        run: node scripts/site.cjs --out dist/docs --changelog-from .

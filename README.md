@@ -25,4 +25,13 @@ npm run build   # dist/, served by GitHub Pages
 
 - Every change goes through a pull request to `main`; CI runs the tests and the build on it.
 - A release is a tag `vX.Y.Z` on `main`; the Deploy workflow publishes that tag to GitHub Pages.
-- The work items' documents (intent, spec, plan, test) live in `docs/work/<item>/`.
+- The work items' documents (intent, spec, plan, test) live in `docs/work/<item>/`. A plan ends with a `## Progress` table (`| Step | Status | Run | Commit / PR | Issue |`, one row per step), which Craftorio's `sdlc-record` fills after each run.
+- `CHANGELOG.md` follows Keep a Changelog: `## [x.y.z] - YYYY-MM-DD`, then `### Added` / `### Changed` / `### Fixed`.
+
+## Documents portal
+
+https://eduardogalbiati.github.io/craftorio-demo/docs/ reads `docs/work/` and `CHANGELOG.md` and shows each work item's stage (intent, spec, plan, building, released). `scripts/site.cjs` builds it into `dist/docs/` on every release (the reader in `portal/`, taken from craftorio-docs):
+
+```sh
+npm run build && node scripts/site.cjs --out dist/docs --changelog-from .
+```

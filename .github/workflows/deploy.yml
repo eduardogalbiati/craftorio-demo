@@ -1,6 +1,6 @@
 name: Deploy
 
-# A release tag (vX.Y.Z) publishes the app to GitHub Pages.
+# A release tag (vX.Y.Z) publishes the app and its documents portal (/docs/) to GitHub Pages.
 on:
   push:
     tags: ['v*']
@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -23,6 +25,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the portal reads the tags (a work item's stage) and counts commits per week
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,6 +34,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Documents portal
+        run: node scripts/site.cjs --out dist/docs --changelog-from .
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

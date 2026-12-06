@@ -122,3 +122,15 @@ O `npm test` roda todas as verificações abaixo. O CI roda no pull request, e o
 - **R11:** um store novo tem as três metas de exemplo, e o `reset()` as traz de volta depois de um `removeGoal`. A tela mostra as linhas com 41% / 91% / 115%, e Casa em `Sem meta`.
 - **R12:** `tests/app.test.js` e `tests/store.test.js` passam sem diff no PR. `src/views/expenses.js` e `src/views/categories.js` também não têm diff.
 - **R13:** o CI passa no pull request, o `package.json` está em `0.2.0`, o `CHANGELOG.md` tem a entrada `0.2.0`, a tag `v0.2.0` está em `main` e o Deploy publica a release. A descrição do PR traz uma captura de `#/metas` feita à mão a partir do `npm run dev` em dezembro de 2026, mostrando as três cores e Casa em `Sem meta`.
+
+## Progress
+
+Acrescentada à mão em 06/12/2026: o plano foi escrito sem esta tabela, então o registro da run foi só para o `test.md`. Os cinco passos rodaram juntos numa run e saíram na v0.2.0.
+
+| Passo | Status | Run | Commit / PR | Issue |
+|---|---|---|---|---|
+| 1. Aritmética das metas | feito | 20261206-101135-112ae359 | ee2e7c1 | #1 |
+| 2. Metas no store | feito | 20261206-101135-112ae359 | ee2e7c1 | #2 |
+| 3. Tela Metas, só leitura | feito | 20261206-101135-112ae359 | ee2e7c1 | #3 |
+| 4. Definir, alterar e remover na tela | feito | 20261206-101135-112ae359 | ee2e7c1 | #4 |
+| 5. Documentos e release | feito | 20261206-101135-112ae359 | ee2e7c1 | #5 |

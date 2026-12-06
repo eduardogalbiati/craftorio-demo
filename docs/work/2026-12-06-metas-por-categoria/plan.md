@@ -122,3 +122,15 @@ Steps 1 and 2 do not depend on each other. Step 3 needs both, step 4 needs step 
 - **R11:** a new store has the three sample goals, and `reset()` brings them back after a `removeGoal`. The screen shows the rows at 41% / 91% / 115%, with Casa under `Sem meta`.
 - **R12:** `tests/app.test.js` and `tests/store.test.js` pass with no diff in the PR. `src/views/expenses.js` and `src/views/categories.js` also have no diff.
 - **R13:** CI is green on the pull request, `package.json` is at `0.2.0`, `CHANGELOG.md` has the `0.2.0` entry, the tag `v0.2.0` is on `main`, and the Deploy run publishes the release. The PR description has a capture of `#/metas` taken by hand from `npm run dev` in December 2026, showing the three colours and Casa under `Sem meta`.
+
+## Progress
+
+Added by hand on 2026-12-06: the plan was written without this table, so the run's record went only to `test.md`. The five steps ran together in one run and shipped in v0.2.0.
+
+| Step | Status | Run | Commit / PR | Issue |
+|---|---|---|---|---|
+| 1. Goal arithmetic | done | 20261206-101135-112ae359 | ee2e7c1 | #1 |
+| 2. Goals in the store | done | 20261206-101135-112ae359 | ee2e7c1 | #2 |
+| 3. Metas screen, read only | done | 20261206-101135-112ae359 | ee2e7c1 | #3 |
+| 4. Set, change and remove on the screen | done | 20261206-101135-112ae359 | ee2e7c1 | #4 |
+| 5. Documents and release | done | 20261206-101135-112ae359 | ee2e7c1 | #5 |

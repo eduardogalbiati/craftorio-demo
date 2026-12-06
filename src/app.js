@@ -21,6 +21,7 @@ export function mountApp(el, store, { location = globalThis.location, today = ne
       <nav class="side" aria-label="Menu">
         <div class="brand"><span class="logo"></span>Despesas</div>
         <ul>${ROUTES.map((r) => `<li><a href="#/${r.path}" data-route="${r.path}"><span class="ico">${r.icon}</span>${r.label}</a></li>`).join('')}</ul>
+        <a class="doclink" href="./docs/" target="_blank" rel="noopener">Documentação ↗</a>
         <p class="version muted"></p>
       </nav>
       <main class="content" id="view"></main>
