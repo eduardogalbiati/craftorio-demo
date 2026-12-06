@@ -183,6 +183,29 @@ describe('Resumo screen', () => {
     expect(rowIds()).toEqual(['food', 'leisure', 'transport']);
   });
 
+  it('shows <1% for a tiny amount in the row and in the chart label', () => {
+    const data = structuredClone(SEED);
+    data.categories.push({ id: 'tiny', name: 'Moedas', color: '#111111' });
+    data.expenses.push({ id: 'et', date: '2026-12-06', description: 'Bala', amount: 0.01, categoryId: 'tiny' });
+    mount(createStore(memoryStorage(data)));
+    expect(text(row('tiny').querySelector('.share'))).toBe('<1%');
+    expect(el.querySelector('[data-testid="summary-chart"]').getAttribute('aria-label')).toContain('Moedas <1%');
+  });
+
+  it('shows Sem meta for a category whose id is a prototype key', () => {
+    const saved = {
+      categories: [{ id: 'constructor', name: 'Construtor', color: '#222222' }],
+      expenses: [{ id: 'e', date: '2026-12-01', description: 'A', amount: 5, categoryId: 'constructor' }],
+      goals: {},
+    };
+    const store = createStore(memoryStorage(saved));
+    mount(store, { hash: '#/metas' });
+    expect(el.querySelector('[data-testid="goal-row"][data-category="constructor"]')).toBe(null);
+    mount(store);
+    expect(text(row('constructor').querySelector('.goal-status'))).toBe('Sem meta');
+    expect(block()).toBe('Nenhuma meta definida.');
+  });
+
   it('has no editing controls', () => {
     mount();
     const view = el.querySelector('#view');
