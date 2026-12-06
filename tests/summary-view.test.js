@@ -152,6 +152,27 @@ describe('Resumo screen', () => {
     expect(el.querySelectorAll('#view input').length).toBe(0);
   });
 
+  it('has a Resumo menu entry with the ◔ icon, after Metas (R1)', () => {
+    mount();
+    const routes = [...el.querySelectorAll('[data-route]')].map((a) => a.dataset.route);
+    expect(routes.at(-1)).toBe('resumo');
+    expect(routes.at(-2)).toBe('metas');
+    expect(text(el.querySelector('[data-route="resumo"]'))).toBe('◔Resumo');
+  });
+
+  it('shows no status for invalid goals and goals of missing categories (R6)', () => {
+    mount(memoryStorage({ ...SEED, goals: { home: -5, gone: 10 } }));
+    expect(rows()).toHaveLength(4);
+    expect(el.querySelector('[data-testid="summary-status"]')).toBe(null);
+  });
+
+  it('escapes category colors', () => {
+    const categories = [...SEED.categories, { id: 'evil', name: 'Evil', color: 'red"><img src=x onerror=alert(1)>' }];
+    mount(memoryStorage({ ...SEED, categories }));
+    expect(el.querySelector('#view img')).toBe(null);
+    expect(spent(row('evil'))).toBe('R$ 0,00');
+  });
+
   it('escapes category names', () => {
     const categories = [...SEED.categories, { id: 'evil', name: '<img src=x onerror=alert(1)>', color: '#000' }];
     mount(memoryStorage({ ...SEED, categories }));
