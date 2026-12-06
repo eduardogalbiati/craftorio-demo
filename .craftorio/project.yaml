@@ -1,0 +1,17 @@
+# How Craftorio works on this repository (docs/agents/engine.md "Repository workflows" in Craftorio).
+# Every change goes through a pull request (Remote mode): CI runs the tests and the build on it.
+# A release is a tag vX.Y.Z on main; the Deploy workflow publishes it to GitHub Pages.
+version: 1
+default: feature
+kinds:
+  feature:
+    name: feature
+    mode: remote
+    test_command: "npm test"
+    whole_test_command: "npm test"
+    ui_folders: [src/]
+  fix:
+    name: fix
+    mode: remote
+    test_command: "npm test"
+    whole_test_command: "npm test"
