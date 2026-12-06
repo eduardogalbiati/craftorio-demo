@@ -25,6 +25,8 @@ To know where the money went, the person has to add up the Despesas list by hand
 
 Once this item is done, the owner can check, in the deployed app and with the sample data:
 
+- Every category with a goal shows, next to its amount, the same goal status that Metas shows for it (Alimentação "Dentro da meta", Lazer "Perto do limite", Transporte "Acima da meta" with the sample data), and a category without a goal (Casa) shows no status (D4).
+
 - One place in the app shows, for the current month, every category with the amount spent in it, including categories without a goal (Casa: R$ 186,75).
 - The amounts in that place add up exactly to the "Total do mês" shown in Despesas (R$ 614,15 with the sample data).
 - For a category with a goal, the amount spent is the same that Metas shows for it.

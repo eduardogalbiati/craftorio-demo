@@ -25,6 +25,8 @@ Para saber para onde foi o dinheiro, a pessoa precisa somar a lista de Despesas 
 
 Com o item pronto, o dono consegue conferir, no app publicado e com os dados de exemplo:
 
+- Cada categoria com meta mostra, ao lado do valor, a mesma situação da meta que Metas mostra para ela (Alimentação "Dentro da meta", Lazer "Perto do limite", Transporte "Acima da meta" com os dados de exemplo), e uma categoria sem meta (Casa) não mostra situação (D4).
+
 - Um lugar do app mostra, para o mês atual, todas as categorias com o valor gasto em cada uma, inclusive as que não têm meta (Casa: R$ 186,75).
 - Os valores desse lugar somam exatamente o "Total do mês" mostrado em Despesas (R$ 614,15 com os dados de exemplo).
 - Para uma categoria com meta, o valor gasto é o mesmo que Metas mostra para ela.
