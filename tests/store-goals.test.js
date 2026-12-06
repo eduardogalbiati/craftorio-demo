@@ -45,13 +45,19 @@ describe('store goals', () => {
     expect(store.goal('home')).toBe(800.5);
   });
 
+  it('returns the saved amount as a number', () => {
+    const store = createStore(memoryStorage());
+    expect(store.setGoal('home', '800.5')).toBe(800.5);
+    expect(store.setGoal('food', 900)).toBe(900);
+  });
+
   it('changes an existing goal', () => {
     const store = createStore(memoryStorage());
     store.setGoal('food', 900);
     expect(store.goal('food')).toBe(900);
   });
 
-  it.each([[''], [0], [-1]])('refuses the amount %j and saves nothing', (amount) => {
+  it.each([[''], [0], [-1], ['abc'], [NaN], [Infinity]])('refuses the amount %j and saves nothing', (amount) => {
     const storage = memoryStorage();
     const store = createStore(storage);
     expect(() => store.setGoal('home', amount)).toThrow(ZERO_MSG);

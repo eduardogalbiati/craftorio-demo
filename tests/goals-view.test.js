@@ -110,6 +110,45 @@ describe('Metas screen', () => {
       expect(text(goalRow('food'))).not.toContain('Acima da meta');
       expect(text(goalRow('leisure'))).not.toContain('Acima da meta');
     });
+
+    it('names the status in words on the rows within or near their goal', () => {
+      mount();
+      expect(text(goalRow('food'))).toContain('Dentro da meta');
+      expect(text(goalRow('leisure'))).toContain('Perto do limite');
+    });
+
+    it('sums the month spent against all goals in the header', () => {
+      mount();
+      // 334.90 + 64 + 28.90 = 427.80 against 800 + 70 + 25 = 895, so 47%
+      const total = text(el.querySelector('[data-testid="goals-total"]'));
+      expect(total).toContain('R$ 427,80 de R$ 895,00');
+      expect(total).toContain('47%');
+    });
+
+    it('shows a goal met exactly by a floating-point sum as 100% with nothing negative left', () => {
+      const saved = {
+        categories: [{ id: 'a', name: 'Feira', color: '#f59e0b' }],
+        // 1.1 + 2.2 is 3.3000000000000003 in floating point
+        expenses: [
+          { id: 'x1', date: '2026-12-01', description: 'A', amount: 1.1, categoryId: 'a' },
+          { id: 'x2', date: '2026-12-02', description: 'B', amount: 2.2, categoryId: 'a' },
+        ],
+        goals: { a: 3.3 },
+      };
+      mount(createStore(memoryStorage(saved)));
+      expect(bar('a')?.dataset.status).toBe('near');
+      expect(text(goalRow('a'))).toContain('100%');
+      expect(text(goalRow('a'))).not.toContain('-R$');
+      expect(text(goalRow('a'))).not.toContain('Acima da meta');
+    });
+  });
+
+  it('never shows NaN or Infinity after a goal below half a cent is entered', () => {
+    mount();
+    submit(noGoalRow('Casa')?.querySelector('[data-testid="goal-form"]'), '0.004');
+    const view = text(el.querySelector('#view'));
+    expect(view).not.toContain('NaN');
+    expect(view).not.toContain('Infinity');
   });
 
   describe('categories without a goal', () => {
