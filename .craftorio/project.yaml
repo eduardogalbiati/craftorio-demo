@@ -1,7 +1,19 @@
 # How Craftorio works on this repository (docs/agents/engine.md "Repository workflows" in Craftorio).
 # Every change goes through a pull request (Remote mode): CI runs the tests and the build on it.
 # A release is a tag vX.Y.Z on main; the Deploy workflow publishes it to GitHub Pages.
+# `default` and `kinds` must name an entry of `workflows` (bundled workflows, by name), or Craftorio
+# ignores the whole manifest.
 version: 1
+workflows:
+  - name: feature
+    category: solo
+    description: A feature, through a pull request (Remote)
+  - name: fix
+    category: fix
+    description: A bug fix, reproduced first, through a pull request (Remote)
+  - name: release
+    category: release
+    description: Tag and publish a release (the Deploy workflow publishes the tag to GitHub Pages)
 default: feature
 kinds:
   feature:
