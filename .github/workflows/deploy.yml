@@ -1,9 +1,10 @@
 name: Deploy
 
-# A release tag (vX.Y.Z) publishes the app and its documents portal (/docs/) to GitHub Pages.
+# A release tag publishes the app and its documents portal (/docs/) to GitHub Pages: vX.Y.Z, or X.Y.Z
+# when the release was named without the v (owner, 2026-12-06: either spelling must deploy).
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', '[0-9]*']
   workflow_dispatch:
 
 permissions:
