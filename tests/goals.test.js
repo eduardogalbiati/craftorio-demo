@@ -4,7 +4,17 @@ import { SEED } from '../src/store.js';
 // src/goals.js is created by this change: load it inside each test so the file runs before it exists.
 // The path is a variable so Vite does not resolve it when it transforms this file.
 const GOALS_MODULE = '../src/goals.js';
-const load = () => import(/* @vite-ignore */ GOALS_MODULE);
+// While the module does not exist, each test fails with a plain message instead of a resolution error.
+async function load() {
+  try {
+    return await import(/* @vite-ignore */ GOALS_MODULE);
+  } catch (err) {
+    if (/find module|load url/i.test(String(err?.message))) {
+      throw new Error('src/goals.js is missing: this change must create it with monthSpent, goalStatus, goalPercent and validGoals.');
+    }
+    throw err;
+  }
+}
 
 describe('goal arithmetic', () => {
   it('sums only the given month of one category (Transporte in 2026-12 is 28.9)', async () => {

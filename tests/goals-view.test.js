@@ -29,11 +29,17 @@ describe('Metas screen', () => {
   const noGoalRow = (name) => noGoalRows().find((r) => text(r).includes(name)) || null;
   const spent = (id) => text(goalRow(id)?.querySelector('[data-testid="goal-spent"]'));
   const bar = (id) => goalRow(id)?.querySelector('[role="progressbar"]') || null;
+  // Both helpers assert that the element exists first, so a missing screen fails as an assertion.
   const submit = (form, amount) => {
+    expect(form ? 'goal form found' : 'goal form missing').toBe('goal form found');
     form.elements.namedItem('amount').value = amount;
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   };
-  const buttonByText = (root, label) => [...root.querySelectorAll('button')].find((b) => text(b) === label) || null;
+  const click = (button, name) => {
+    expect(button ? `${name} found` : `${name} missing`).toBe(`${name} found`);
+    button.click();
+  };
+  const buttonByText = (root, label) => (root ? [...root.querySelectorAll('button')].find((b) => text(b) === label) || null : null);
 
   describe('route and header', () => {
     it('opens Metas from its hash and marks its menu link active', () => {
@@ -198,7 +204,7 @@ describe('Metas screen', () => {
     it('refuses zero on Casa with an alert and keeps Casa under Sem meta', () => {
       const store = createStore(memoryStorage());
       mount(store);
-      submit(noGoalRow('Casa').querySelector('[data-testid="goal-form"]'), '0');
+      submit(noGoalRow('Casa')?.querySelector('[data-testid="goal-form"]'), '0');
       const alert = noGoalRow('Casa')?.querySelector('p.form-error[role="alert"]');
       expect(text(alert)).toBe(ZERO_MSG);
       expect(alert?.hidden).toBe(false);
@@ -208,7 +214,7 @@ describe('Metas screen', () => {
   });
 
   describe('change a goal', () => {
-    const openChange = (name) => el.querySelector(`button[aria-label="Alterar meta de ${name}"]`).click();
+    const openChange = (name) => click(el.querySelector(`button[aria-label="Alterar meta de ${name}"]`), `Alterar meta de ${name}`);
 
     it('opens the goal form filled with the current goal, with Salvar and Cancelar', () => {
       mount();
@@ -231,17 +237,17 @@ describe('Metas screen', () => {
       const store = createStore(memoryStorage());
       mount(store);
       openChange('Alimentação');
-      submit(goalRow('food').querySelector('[data-testid="goal-form"]'), '900');
+      submit(goalRow('food')?.querySelector('[data-testid="goal-form"]'), '900');
       expect(store.goal('food')).toBe(900);
       expect(spent('food')).toBe('R$ 334,90 de R$ 900,00');
-      expect(goalRow('food').querySelector('[data-testid="goal-form"]')).toBe(null);
+      expect(goalRow('food')?.querySelector('[data-testid="goal-form"]')).toBe(null);
     });
 
     it('saves a goal with cents', () => {
       const store = createStore(memoryStorage());
       mount(store);
       openChange('Alimentação');
-      submit(goalRow('food').querySelector('[data-testid="goal-form"]'), '800.5');
+      submit(goalRow('food')?.querySelector('[data-testid="goal-form"]'), '800.5');
       expect(store.goal('food')).toBe(800.5);
       expect(spent('food')).toBe('R$ 334,90 de R$ 800,50');
     });
@@ -250,7 +256,7 @@ describe('Metas screen', () => {
       const store = createStore(memoryStorage());
       mount(store);
       openChange('Alimentação');
-      submit(goalRow('food').querySelector('[data-testid="goal-form"]'), '-1');
+      submit(goalRow('food')?.querySelector('[data-testid="goal-form"]'), '-1');
       const alert = goalRow('food')?.querySelector('p.form-error[role="alert"]');
       expect(text(alert)).toBe(ZERO_MSG);
       expect(alert?.hidden).toBe(false);
@@ -261,8 +267,8 @@ describe('Metas screen', () => {
       const store = createStore(memoryStorage());
       mount(store);
       openChange('Alimentação');
-      buttonByText(goalRow('food'), 'Cancelar').click();
-      expect(goalRow('food').querySelector('[data-testid="goal-form"]')).toBe(null);
+      click(buttonByText(goalRow('food'), 'Cancelar'), 'Cancelar');
+      expect(goalRow('food')?.querySelector('[data-testid="goal-form"]')).toBe(null);
       expect(el.querySelector('button[aria-label="Alterar meta de Alimentação"]') !== null).toBe(true);
       expect(spent('food')).toBe('R$ 334,90 de R$ 800,00');
       expect(store.goal('food')).toBe(800);
@@ -274,7 +280,7 @@ describe('Metas screen', () => {
       const store = createStore(memoryStorage());
       mount(store);
       const count = store.expenses().length;
-      el.querySelector('button[aria-label="Remover meta de Lazer"]').click();
+      click(el.querySelector('button[aria-label="Remover meta de Lazer"]'), 'Remover meta de Lazer');
       expect(goalRow('leisure')).toBe(null);
       expect(text(noGoalRow('Lazer'))).toContain('R$ 64,00');
       expect(store.goal('leisure')).toBe(null);
@@ -284,7 +290,7 @@ describe('Metas screen', () => {
     it('shows "Nenhuma meta definida." after every goal is removed', () => {
       mount();
       ['Alimentação', 'Lazer', 'Transporte'].forEach((name) =>
-        el.querySelector(`button[aria-label="Remover meta de ${name}"]`).click(),
+        click(el.querySelector(`button[aria-label="Remover meta de ${name}"]`), `Remover meta de ${name}`),
       );
       expect(text(el.querySelector('[data-testid="no-goals"]'))).toBe('Nenhuma meta definida.');
       expect(noGoalRows()).toHaveLength(4);
