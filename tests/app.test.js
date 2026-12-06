@@ -1,0 +1,52 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createStore } from '../src/store.js';
+import { mountApp, ROUTES } from '../src/app.js';
+import { formatMoney } from '../src/format.js';
+
+function memoryStorage() {
+  const data = new Map();
+  return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) };
+}
+
+const today = new Date('2026-12-06T12:00:00Z');
+
+describe('app shell', () => {
+  let el;
+  beforeEach(() => {
+    document.body.innerHTML = '<div id="app"></div>';
+    el = document.querySelector('#app');
+  });
+
+  it('lists every route in the side menu', () => {
+    mountApp(el, createStore(memoryStorage()), { location: { hash: '' }, today });
+    const labels = [...el.querySelectorAll('[data-route]')].map((a) => a.textContent.trim());
+    expect(labels).toEqual(ROUTES.map((r) => `${r.icon}${r.label}`));
+  });
+
+  it('opens Despesas by default with the month total', () => {
+    mountApp(el, createStore(memoryStorage()), { location: { hash: '' }, today });
+    expect(el.querySelector('h1').textContent).toBe('Despesas');
+    // December 2026 in the seed: 312.4 + 28.9 + 186.75 + 64 + 22.5
+    expect(el.querySelector('[data-testid="month-total"] strong').textContent).toBe(formatMoney(614.55));
+    expect(el.querySelectorAll('[data-testid="expense-row"]')).toHaveLength(5);
+  });
+
+  it('opens Categorias from its hash', () => {
+    mountApp(el, createStore(memoryStorage()), { location: { hash: '#/categorias' }, today });
+    expect(el.querySelector('h1').textContent).toBe('Categorias');
+    expect(el.querySelectorAll('[data-testid="category-row"]')).toHaveLength(4);
+    expect(el.querySelector('[data-route="categorias"]').classList.contains('active')).toBe(true);
+  });
+
+  it('adds an expense from the form', () => {
+    mountApp(el, createStore(memoryStorage()), { location: { hash: '' }, today });
+    const form = el.querySelector('[data-testid="add-expense"]');
+    const field = (name) => form.elements.namedItem(name);
+    field('date').value = '2026-12-06';
+    field('description').value = 'Livro';
+    field('amount').value = '45';
+    field('categoryId').value = 'leisure';
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(el.querySelectorAll('[data-testid="expense-row"]')).toHaveLength(6);
+  });
+});

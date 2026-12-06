@@ -1,0 +1,27 @@
+# Despesas: a Craftorio demo
+
+A small expense tracker built to demonstrate [Craftorio](https://github.com/eduardogalbiati/craftorio)'s SDLC flow: an idea becomes an intent, a spec with a mockup, a plan and issues; the issues run on the feature workflow through pull requests; a release ships it to GitHub Pages, with the documents kept current in `docs/work/`.
+
+Live: https://eduardogalbiati.github.io/craftorio-demo/
+
+## Run it
+
+```sh
+npm install
+npm run dev     # http://localhost:5173
+npm test        # unit tests (Vitest + jsdom)
+npm run build   # dist/, served by GitHub Pages
+```
+
+## How it is built
+
+- `src/app.js`: the side menu and the hash router. A new screen is one entry in `ROUTES` and one file in `src/views/`.
+- `src/store.js`: categories and expenses in `localStorage`, seeded with sample data.
+- `src/views/`: one file per screen (Despesas, Categorias).
+- `tests/`: one test file per module or screen.
+
+## Flow
+
+- Every change goes through a pull request to `main`; CI runs the tests and the build on it.
+- A release is a tag `vX.Y.Z` on `main`; the Deploy workflow publishes that tag to GitHub Pages.
+- The work items' documents (intent, spec, plan, test) live in `docs/work/<item>/`.
