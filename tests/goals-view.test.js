@@ -52,7 +52,7 @@ describe('Metas screen', () => {
     it('has a Metas menu entry with the ◎ icon after Despesas and Categorias', () => {
       mount();
       const routes = [...el.querySelectorAll('[data-route]')].map((a) => a.dataset.route);
-      expect(routes).toEqual(['despesas', 'categorias', 'metas']);
+      expect(routes).toEqual(['despesas', 'categorias', 'metas', 'resumo']);
       expect(text(el.querySelector('[data-route="metas"]'))).toBe('◎Metas');
     });
 
