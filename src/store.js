@@ -1,7 +1,8 @@
 // The app's data: categories and expenses, kept in localStorage.
 // An expense: { id, date: 'YYYY-MM-DD', description, amount (number, in reais), categoryId }.
 // A category: { id, name, color }.
-// Goals: { [categoryId]: amount (number > 0, in reais) }, one monthly goal per category.
+// Goals: { [categoryId]: amount (number of at least one cent, in reais) }, one monthly goal per category.
+import { isGoalAmount } from './goals.js';
 // The field is optional: a state saved by 0.1.0 has no `goals`, so every read uses `state.goals ?? {}`.
 
 const KEY = 'craftorio-demo:v1';
@@ -76,9 +77,11 @@ export function createStore(storage = globalThis.localStorage) {
     setGoal(categoryId, amount) {
       if (!state.categories.some((c) => c.id === categoryId)) throw new Error('Categoria desconhecida.');
       const value = Number(amount);
-      if (!Number.isFinite(value) || !(value > 0)) throw new Error('Informe um valor de meta maior que zero.');
+      // below half a cent rounds to R$ 0,00: refused like zero
+      if (!isGoalAmount(value)) throw new Error('Informe um valor de meta maior que zero.');
       state.goals = { ...(state.goals ?? {}), [categoryId]: value };
       save();
+      return value;
     },
     removeGoal(categoryId) {
       if (!Object.hasOwn(state.goals ?? {}, categoryId)) return;

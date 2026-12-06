@@ -2,7 +2,7 @@
 // and which saved goals are usable. A goal is a monthly amount in reais per category id.
 import { monthOf } from './format.js';
 
-const cents = (value) => Math.round(Number(value) * 100);
+export const cents = (value) => Math.round(Number(value) * 100);
 
 export function monthSpent(expenses, categoryId, month) {
   return expenses
@@ -24,10 +24,16 @@ export function goalPercent(spent, goal) {
   return Math.floor((cents(spent) * 100) / cents(goal));
 }
 
-// Only goals of existing categories with a finite amount above zero.
+// What is left of the goal in reais, negative above it; subtracted in whole cents (3.3 - 3.3000000000000003 is 0).
+export function goalRemaining(spent, goal) {
+  return (cents(goal) - cents(spent)) / 100;
+}
+
+// A usable goal amount: a finite number that is at least one whole cent.
+export const isGoalAmount = (amount) => typeof amount === 'number' && Number.isFinite(amount) && cents(amount) > 0;
+
+// Only goals of existing categories with an amount of at least one cent.
 export function validGoals(goals, categories) {
   const ids = new Set(categories.map((c) => c.id));
-  return Object.fromEntries(
-    Object.entries(goals ?? {}).filter(([id, amount]) => ids.has(id) && typeof amount === 'number' && Number.isFinite(amount) && amount > 0),
-  );
+  return Object.fromEntries(Object.entries(goals ?? {}).filter(([id, amount]) => ids.has(id) && isGoalAmount(amount)));
 }

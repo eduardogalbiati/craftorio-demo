@@ -2,7 +2,7 @@
 // (ok / near / over), and the categories without a goal under "Sem meta", each with a form to set one.
 // A goal row's "Alterar" swaps its buttons for the same form, filled with the current goal.
 import { escapeHtml, formatMoney, monthLabel } from '../format.js';
-import { goalPercent, goalStatus, monthSpent, validGoals } from '../goals.js';
+import { goalPercent, goalRemaining, goalStatus, monthSpent, validGoals } from '../goals.js';
 
 const STATUS_TEXT = { ok: 'Dentro da meta', near: 'Perto do limite', over: 'Acima da meta' };
 
@@ -22,7 +22,8 @@ function goalRow(category, goal, spent, editing) {
   const percent = goalPercent(spent, goal);
   const fill = Math.min(percent, 100);
   const statusText = status === 'over' ? `<span class="over-label">${STATUS_TEXT.over}</span>` : STATUS_TEXT[status];
-  const rest = status === 'over' ? `${formatMoney(spent - goal)} acima` : `Restam ${formatMoney(goal - spent)}`;
+  const remaining = goalRemaining(spent, goal);
+  const rest = status === 'over' ? `${formatMoney(-remaining)} acima` : `Restam ${formatMoney(remaining)}`;
   return `<li class="card goal" data-testid="goal-row" data-category="${escapeHtml(category.id)}">
     <div class="goal-head">
       <h3 class="goal-name grow"><span class="dot" style="background:${escapeHtml(category.color)}"></span>${name}</h3>
