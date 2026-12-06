@@ -79,6 +79,43 @@ describe('monthSummary', () => {
     expect(rows[3]).toMatchObject({ spent: 0, share: 0, status: 'ok', percent: 0 });
   });
 
+  it('ignores orphan expenses of another month or of zero cents', () => {
+    const data = seed();
+    data.expenses.push(
+      { id: 'o1', date: '2026-11-30', description: 'Antiga', amount: 50, categoryId: 'ghost' },
+      { id: 'o2', date: '2026-12-02', description: 'Zero', amount: 0, categoryId: 'ghost' },
+    );
+    const { total, rows } = monthSummary(data, MONTH);
+    expect(rows.some((r) => r.id === null)).toBe(false);
+    expect(cents(total)).toBe(61455);
+  });
+
+  it('gives the Sem categoria row its share of the total', () => {
+    const data = seed();
+    data.expenses.push({ id: 'o', date: '2026-12-02', description: 'Órfã', amount: 0.01, categoryId: 'ghost' });
+    const orphan = monthSummary(data, MONTH).rows.find((r) => r.id === null);
+    expect(orphan.spent).toBe(0.01);
+    expect(orphan.share).toBe(0);
+    expect(formatShare(orphan.share, orphan.spent)).toBe('<1%');
+    expect(monthSummary(data, MONTH).rows.at(-1).id).toBe(null);
+  });
+
+  it('has no goal block when there are no goals at all', () => {
+    const data = seed();
+    data.goals = {};
+    expect(monthSummary(data, MONTH).goals).toBe(null);
+  });
+
+  it('returns an empty month with total zero and only the goal rows', () => {
+    const { total, rows, goals } = monthSummary(seed(), '2027-01');
+    expect(total).toBe(0);
+    expect(rows.map((r) => r.id)).toEqual(['food', 'transport', 'leisure']);
+    expect(rows.every((r) => r.share === 0 && r.status === 'ok' && r.percent === 0)).toBe(true);
+    expect(goals.count).toEqual({ ok: 3, near: 0, over: 0 });
+    expect(cents(goals.spent)).toBe(0);
+    expect(goals.percent).toBe(0);
+  });
+
   it('drops a category with nothing spent and no goal', () => {
     const data = seed();
     data.expenses = data.expenses.filter((e) => e.categoryId !== 'home');
@@ -89,6 +126,15 @@ describe('monthSummary', () => {
 describe('shareOf and formatShare', () => {
   it('returns 0 for a zero total', () => {
     expect(shareOf(10, 0)).toBe(0);
+    expect(shareOf(0, 0)).toBe(0);
+  });
+
+  it('rounds the share computed in cents to a whole percent', () => {
+    expect(shareOf(334.9, 614.55)).toBe(54);
+    expect(shareOf(186.75, 614.55)).toBe(30);
+    expect(shareOf(1, 8)).toBe(13);
+    expect(shareOf(0.1 + 0.2, 0.6)).toBe(50);
+    expect(shareOf(50, 50)).toBe(100);
   });
 
   it('shows <1% for a real amount that rounds to 0', () => {

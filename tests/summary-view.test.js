@@ -126,8 +126,105 @@ describe('Resumo screen', () => {
     expect(text(row('x'))).toContain('<script>alert(1)</script>');
   });
 
+  it('keeps an empty or unknown hash on Despesas', () => {
+    ['', '#/nada'].forEach((hash) => {
+      mount(undefined, { hash });
+      expect(text(el.querySelector('#view h1'))).toBe('Despesas');
+      expect(el.querySelector('[data-testid="summary-total"]')).toBe(null);
+    });
+  });
+
+  it('renders the list as a ul of summary-row cards with a color dot', () => {
+    mount();
+    const list = el.querySelector('[data-testid="summary-list"]');
+    expect(list.tagName).toBe('UL');
+    expect(list.classList.contains('summary-list')).toBe(true);
+    const items = [...list.children];
+    expect(items.every((li) => li.tagName === 'LI' && li.classList.contains('card') && li.classList.contains('summary-row'))).toBe(true);
+    expect(row('food').querySelector('.dot').getAttribute('style')).toContain('#f59e0b');
+    expect(text(row('home'))).toContain('Casa');
+    expect(text(row('home'))).toContain('R$ 186,75');
+    expect(text(row('home').querySelector('.share'))).toBe('30%');
+  });
+
+  it('shows Sem categoria with an empty data-category', () => {
+    const data = structuredClone(SEED);
+    data.categories = data.categories.filter((c) => c.id !== 'home');
+    mount(createStore(memoryStorage(data)));
+    expect(rowIds()).toEqual(['food', '', 'leisure', 'transport']);
+    expect(text(row(''))).toContain('Sem categoria');
+    expect(text(row('').querySelector('.goal-status'))).toBe('Sem meta');
+  });
+
+  it('shows Sem meta for an invalid goal', () => {
+    const data = structuredClone(SEED);
+    data.goals = { ghost: 10, food: 0.001 };
+    mount(createStore(memoryStorage(data)));
+    expect(text(row('food').querySelector('.goal-status'))).toBe('Sem meta');
+    expect(block()).toBe('Nenhuma meta definida.');
+  });
+
+  it('uses the same goal words as the Metas screen', () => {
+    const store = createStore(memoryStorage());
+    mount(store, { hash: '#/metas' });
+    const metas = Object.fromEntries(
+      [...el.querySelectorAll('[data-testid="goal-row"]')].map((r) => [r.dataset.category, text(r.querySelector('.goal-status'))]),
+    );
+    mount(store);
+    expect(Object.keys(metas).sort()).toEqual(['food', 'leisure', 'transport']);
+    Object.entries(metas).forEach(([id, words]) => expect(text(row(id).querySelector('.goal-status'))).toBe(words));
+  });
+
+  it('hides a category with nothing spent and no goal', () => {
+    const store = createStore(memoryStorage());
+    store.removeExpense('e3');
+    mount(store);
+    expect(row('home')).toBe(null);
+    expect(rowIds()).toEqual(['food', 'leisure', 'transport']);
+  });
+
+  it('has no editing controls', () => {
+    mount();
+    const view = el.querySelector('#view');
+    expect(view.querySelectorAll('form, input, button, select, textarea').length).toBe(0);
+  });
+
+  it('escapes the category id in data-category', () => {
+    const saved = {
+      categories: [{ id: 'a"b', name: 'Aspas', color: '#000000' }],
+      expenses: [{ id: 'e', date: '2026-12-01', description: 'A', amount: 5, categoryId: 'a"b' }],
+      goals: {},
+    };
+    mount(createStore(memoryStorage(saved)));
+    const li = el.querySelector('[data-testid="summary-row"]');
+    expect(li.getAttribute('data-category')).toBe('a"b');
+    expect(li.getAttributeNames().sort()).toEqual(['class', 'data-category', 'data-testid']);
+  });
+
   describe('chart', () => {
     const segments = () => [...el.querySelectorAll('[data-testid="summary-segment"]')];
+
+    it('sits above the list and every label number appears in the list', () => {
+      mount();
+      const chart = el.querySelector('[data-testid="summary-chart"]');
+      const list = el.querySelector('[data-testid="summary-list"]');
+      expect(Boolean(chart.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+      expect(text(chart)).toBe('');
+      const shares = [...el.querySelectorAll('[data-testid="summary-row"] .share')].map(text);
+      chart.getAttribute('aria-label').split(', ').forEach((part) => expect(shares).toContain(part.split(' ').at(-1)));
+    });
+
+    it('escapes a color with a quote in the segment', () => {
+      const saved = {
+        categories: [{ id: 'x', name: 'X', color: 'red" data-evil="1' }],
+        expenses: [{ id: 'e', date: '2026-12-01', description: 'A', amount: 5, categoryId: 'x' }],
+        goals: {},
+      };
+      mount(createStore(memoryStorage(saved)));
+      const segment = segments()[0];
+      expect(segment.getAttributeNames().sort()).toEqual(['aria-hidden', 'data-testid', 'style']);
+      expect(el.querySelector('[data-evil]')).toBe(null);
+    });
 
     it('has an img role with the share of each row', () => {
       mount();
