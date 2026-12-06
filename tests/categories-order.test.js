@@ -69,4 +69,17 @@ describe('Categorias listed by name', () => {
     const options = select ? [...select.options].map((o) => o.textContent) : [];
     expect(options).toEqual(['Alimentação', 'Transporte', 'Casa', 'Lazer', 'Saúde', 'Educação']);
   });
+
+  it('keeps Metas in the stored order', () => {
+    const store = createStore(memoryStorage());
+    store.addCategory({ name: 'Saúde' });
+    store.addCategory({ name: 'Educação' });
+    mount(store, '#/metas');
+    const goalIds = [...el.querySelectorAll('[data-testid="goal-row"]')].map((r) => r.dataset.category);
+    expect(goalIds).toEqual(['food', 'transport', 'leisure']);
+    const names = ['Casa', 'Saúde', 'Educação'];
+    const noGoal = [...el.querySelectorAll('[data-testid="no-goal-row"]')]
+      .map((r) => names.find((n) => text(r).includes(n)) ?? text(r));
+    expect(noGoal).toEqual(['Casa', 'Saúde', 'Educação']);
+  });
 });
