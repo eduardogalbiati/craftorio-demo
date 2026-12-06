@@ -122,6 +122,36 @@ describe('Resumo screen', () => {
     expect(el.querySelector('[data-testid="summary-status"]')).toBe(null);
   });
 
+  it('still opens Despesas when there is no hash (R1)', () => {
+    mount(memoryStorage(), '');
+    expect(text(el.querySelector('#view h1'))).toBe('Despesas');
+    expect(el.querySelector('[data-route="despesas"]').classList.contains('active')).toBe(true);
+    expect(el.querySelector('[data-route="resumo"]').classList.contains('active')).toBe(false);
+  });
+
+  it('lists a category with no expense in the month with R$ 0,00 (R2)', () => {
+    const categories = [...SEED.categories, { id: 'pets', name: 'Pets', color: '#22c55e' }];
+    mount(memoryStorage({ ...SEED, categories }));
+    expect(rows()).toHaveLength(5);
+    expect(rows().at(-1).dataset.category).toBe('pets');
+    expect(spent(row('pets'))).toBe('R$ 0,00');
+    expect(row('pets').querySelector('[data-testid="summary-status"]')).toBe(null);
+    expect(total()).toBe('R$ 614,55');
+  });
+
+  it('has no "Sem categoria" row with the sample data (R7)', () => {
+    mount();
+    expect(el.querySelector('[data-uncategorized]')).toBe(null);
+    expect(text(el.querySelector('#view'))).not.toContain('Sem categoria');
+  });
+
+  it('is read only: no forms and no buttons (R10)', () => {
+    mount();
+    expect(el.querySelectorAll('#view form').length).toBe(0);
+    expect(el.querySelectorAll('#view button').length).toBe(0);
+    expect(el.querySelectorAll('#view input').length).toBe(0);
+  });
+
   it('escapes category names', () => {
     const categories = [...SEED.categories, { id: 'evil', name: '<img src=x onerror=alert(1)>', color: '#000' }];
     mount(memoryStorage({ ...SEED, categories }));

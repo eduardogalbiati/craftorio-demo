@@ -69,9 +69,22 @@ describe('monthSummary', () => {
     expect(summary(state).rows.map((r) => r.id)).toEqual(['b', 'a', 'c']);
   });
 
+  it('gives each category row its id, name and color', () => {
+    const food = SEED.categories.find((c) => c.id === 'food');
+    const row = summary().rows.find((r) => r.id === 'food');
+    expect([row.name, row.color]).toEqual([food.name, food.color]);
+  });
+
   it('works without goals, as saved by 0.1.0 (R10)', () => {
     const { rows } = summary({ categories: SEED.categories, expenses: SEED.expenses }, undefined);
     expect(rows).toHaveLength(4);
     expect(rows.every((r) => r.status === null)).toBe(true);
+  });
+});
+
+describe('STATUS_TEXT', () => {
+  it('names each goal status with the Metas words', async () => {
+    const { STATUS_TEXT } = await import('../src/goals.js');
+    expect({ ...STATUS_TEXT }).toEqual({ ok: 'Dentro da meta', near: 'Perto do limite', over: 'Acima da meta' });
   });
 });
