@@ -1,6 +1,8 @@
 // The app's data: categories and expenses, kept in localStorage.
 // An expense: { id, date: 'YYYY-MM-DD', description, amount (number, in reais), categoryId }.
 // A category: { id, name, color }.
+// Goals: { [categoryId]: amount (number > 0, in reais) }, one monthly goal per category.
+// The field is optional: a state saved by 0.1.0 has no `goals`, so every read uses `state.goals ?? {}`.
 
 const KEY = 'craftorio-demo:v1';
 
@@ -20,6 +22,7 @@ export const SEED = {
     { id: 'e6', date: '2026-11-28', description: 'Gasolina', amount: 210, categoryId: 'transport' },
     { id: 'e7', date: '2026-11-20', description: 'Aluguel', amount: 1800, categoryId: 'home' },
   ],
+  goals: { food: 800, leisure: 70, transport: 25 },
 };
 
 export function createStore(storage = globalThis.localStorage) {
@@ -67,6 +70,20 @@ export function createStore(storage = globalThis.localStorage) {
       state.categories.push(category);
       save();
       return category;
+    },
+    goals: () => state.goals ?? {},
+    goal: (categoryId) => (state.goals ?? {})[categoryId] ?? null,
+    setGoal(categoryId, amount) {
+      if (!state.categories.some((c) => c.id === categoryId)) throw new Error('Categoria desconhecida.');
+      const value = Number(amount);
+      if (!Number.isFinite(value) || !(value > 0)) throw new Error('Informe um valor de meta maior que zero.');
+      state.goals = { ...(state.goals ?? {}), [categoryId]: value };
+      save();
+    },
+    removeGoal(categoryId) {
+      if (!Object.hasOwn(state.goals ?? {}, categoryId)) return;
+      delete state.goals[categoryId];
+      save();
     },
     reset() {
       state = structuredClone(SEED);

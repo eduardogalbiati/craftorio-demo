@@ -1,12 +1,14 @@
-// The app shell: the side menu and the hash router (#/despesas, #/categorias).
+// The app shell: the side menu and the hash router (#/despesas, #/categorias, #/metas).
 // A new screen is one entry in ROUTES: its menu label and its render function.
 import { renderExpenses } from './views/expenses.js';
 import { renderCategories } from './views/categories.js';
+import { renderGoals } from './views/goals.js';
 import { monthOf } from './format.js';
 
 export const ROUTES = [
   { path: 'despesas', label: 'Despesas', icon: '◧', render: (root, store, ctx) => renderExpenses(root, store, ctx) },
   { path: 'categorias', label: 'Categorias', icon: '◈', render: (root, store) => renderCategories(root, store) },
+  { path: 'metas', label: 'Metas', icon: '◎', render: (root, store, ctx) => renderGoals(root, store, ctx) },
 ];
 
 export function currentMonth(today = new Date()) {
