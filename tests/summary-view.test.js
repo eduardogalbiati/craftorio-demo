@@ -141,6 +141,46 @@ describe('Resumo do mês screen', () => {
       expect(bar.getAttribute('style')).not.toContain('url(');
       expect(bar.style.background).toBe('rgb(100, 116, 139)');
     });
+
+    it('applies the same colour check to the dot, accepting short hex colours', () => {
+      const state = structuredClone(SEED);
+      state.categories[0] = { ...state.categories[0], color: 'url(javascript:x)' };
+      const home = state.categories.find((c) => c.id === 'home');
+      home.color = '#ABC';
+      mount(createStore(memoryStorage(state)));
+      const dot = (id) => el.querySelector(`[data-testid="summary-row"][data-category="${id}"] .dot`);
+      expect(dot('food').getAttribute('style')).not.toContain('url(');
+      expect(dot('food').style.background).toBe('rgb(100, 116, 139)');
+      expect(dot('home').style.background).toBe('rgb(170, 187, 204)');
+      const homeBar = el.querySelector('[data-category="home"] .share-bar > span');
+      expect(homeBar.style.background).toBe('rgb(170, 187, 204)');
+    });
+  });
+
+  describe('dots and Sem categoria', () => {
+    it('gives each dot the colour of its category', () => {
+      mount();
+      const dots = rows().map((r) => r.querySelector('.dot').style.background);
+      expect(dots).toEqual(['rgb(245, 158, 11)', 'rgb(16, 185, 129)', 'rgb(168, 85, 247)', 'rgb(59, 130, 246)']);
+    });
+
+    it('shows the orphan expenses amount on the Sem categoria row and counts it in the total', () => {
+      const state = structuredClone(SEED);
+      state.expenses.push({ id: 'x', date: '2026-12-06', description: 'Antiga', amount: 5, categoryId: 'gone' });
+      mount(createStore(memoryStorage(state)));
+      const orphan = el.querySelector('[data-testid="summary-row"][data-category=""]');
+      expect(text(orphan.querySelector('[data-testid="summary-amount"]'))).toBe('R$ 5,00');
+      expect(orphan.querySelector('.share-bar')).not.toBeNull();
+      expect(total()).toBe('R$ 619,55');
+    });
+  });
+
+  describe('no chart library', () => {
+    it('keeps package.json without dependencies', async () => {
+      const { readFileSync } = await import('node:fs');
+      const pkg = JSON.parse(readFileSync(`${process.cwd()}/package.json`, 'utf8'));
+      expect(pkg.dependencies).toBeUndefined();
+    });
   });
 
   describe('updates and saved states', () => {
@@ -154,9 +194,12 @@ describe('Resumo do mês screen', () => {
       expect(amounts()[2]).toBe('R$ 74,00');
       expect(percents()).toEqual(['54%', '30%', '12%', '5%']);
       expect(widths()[2]).toBeCloseTo(11.85, 1);
+      expect(widths()[0]).toBeCloseTo(53.6, 0);
       store.removeExpense(exp.id);
       app.show();
       expectSeed();
+      const w = widths();
+      for (let i = 1; i < w.length; i += 1) expect(w[i]).toBeLessThan(w[i - 1]);
     });
 
     it('renders a state saved by 0.1.0 (no goals)', () => {
