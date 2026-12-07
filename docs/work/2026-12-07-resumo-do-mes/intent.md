@@ -18,7 +18,7 @@ How it shows today, with the app's sample data (December 2026, total R$ 614,05):
 - **Categorias** (`#/categorias`) shows each category's name, colour and number of expenses across all months ("2 despesas"), with no amount and no month.
 - **Metas** (`#/metas`) does show each category's spending in the current month, but as a goal-tracking screen: categories with a goal (Alimentação, Lazer, Transporte) are in one section and Casa (R$ 186,75) is under "Sem meta" in another. Its total card adds only the categories with a goal ("R$ 427,80 de R$ 895,00"), so it leaves Casa out. The screen also shows no share of the month and no chart, and it does not order categories by spending.
 
-Why now: since 0.2.0 the app records expenses and limits them per category, but it still gives no picture of the month as a whole. The owner asked for exactly this view ("Quero ver para onde foi o meu dinheiro no mês"). It is also the next item of the Craftorio demo.
+Why now: since 0.2.0 the app records expenses and limits them per category, but it still gives no picture of the month as a whole, which is exactly what the owner asked for ("Quero ver para onde foi o meu dinheiro no mês").
 
 ## Proposed outcome
 

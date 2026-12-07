@@ -18,7 +18,7 @@ Como isso aparece hoje, com os dados de exemplo do app (dezembro de 2026, total 
 - **Categorias** (`#/categorias`) mostra nome, cor e número de despesas de cada categoria em todos os meses ("2 despesas"), sem valor e sem mês.
 - **Metas** (`#/metas`) mostra, sim, o gasto de cada categoria no mês atual, mas como tela de acompanhamento de metas: as categorias com meta (Alimentação, Lazer, Transporte) ficam numa seção e Casa (R$ 186,75) fica em outra, sob "Sem meta". O cartão de total soma só as categorias com meta ("R$ 427,80 de R$ 895,00"), então deixa Casa de fora. A tela também não mostra a fatia do mês nem gráfico, e não ordena as categorias pelo gasto.
 
-Por que agora: desde a 0.2.0 o app registra as despesas e as limita por categoria, mas ainda não dá uma visão do mês como um todo. O dono pediu exatamente essa visão ("Quero ver para onde foi o meu dinheiro no mês"). É também o próximo item da demonstração do Craftorio.
+Por que agora: desde a 0.2.0 o app registra as despesas e as limita por categoria, mas ainda não dá uma visão do mês como um todo, que é exatamente o que o dono pediu ("Quero ver para onde foi o meu dinheiro no mês").
 
 ## Resultado proposto
 
