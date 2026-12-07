@@ -130,22 +130,22 @@ O `README.md` lista a tela e `src/summary.js`, o `CHANGELOG.md` ganha `0.3.0`, o
 ## Perguntas em aberto
 
 **D1. Como a participação é arredondada para inteiro?**
-**Recomendado:** para o inteiro mais próximo (`Math.round` sobre centavos), com `< 1%` para uma participação diferente de zero que arredonda para 0. É a leitura mais fiel de uma participação (os 4,70% de Transporte aparecem como 5%, não 4%) e ainda dá o exemplo do intent, "Alimentação 54%". Arredondar para baixo, como o `goalPercent`, serve a um limite de meta, não a uma participação.
+**Escolhido:** para o inteiro mais próximo (`Math.round` sobre centavos), com `< 1%` para uma participação diferente de zero que arredonda para 0. É a leitura mais fiel de uma participação (os 4,70% de Transporte aparecem como 5%, não 4%) e ainda dá o exemplo do intent, "Alimentação 54%". Arredondar para baixo, como o `goalPercent`, serve a um limite de meta, não a uma participação.
 
 **D2. Que tipo de gráfico?**
-**Recomendado:** uma barra horizontal por linha de categoria, com largura igual à participação no total, na cor da categoria. Barras com a mesma base são mais fáceis de comparar do que os segmentos de uma barra empilhada ou as fatias de uma rosca, ficam ao lado do texto que ilustram e precisam só de HTML/CSS (D6 do intent).
+**Escolhido:** uma barra horizontal por linha de categoria, com largura igual à participação no total, na cor da categoria. Barras com a mesma base são mais fáceis de comparar do que os segmentos de uma barra empilhada ou as fatias de uma rosca, ficam ao lado do texto que ilustram e precisam só de HTML/CSS (D6 do intent).
 
 **D3. O que acontece com as despesas do mês cuja categoria não existe?**
-**Recomendado:** somá-las numa linha cinza `Sem categoria`, mostrada só quando o valor não é zero. Despesas já as conta no total, então deixá-las de fora quebraria a promessa de que as categorias somam o total.
+**Escolhido:** somá-las numa linha cinza `Sem categoria`, mostrada só quando o valor não é zero. Despesas já as conta no total, então deixá-las de fora quebraria a promessa de que as categorias somam o total.
 
 **D4. Num mês sem despesas, as categorias aparecem com R$ 0,00?**
-**Recomendado:** não. Só a mensagem de vazio aparece (R10). Uma lista de zeros não acrescenta nada, e o intent pede uma mensagem de vazio clara.
+**Escolhido:** não. Só a mensagem de vazio aparece (R10). Uma lista de zeros não acrescenta nada, e o intent pede uma mensagem de vazio clara.
 
 **D5. Qual versão este release leva?**
-**Recomendado:** `0.3.0` (tag `v0.3.0`). É uma tela nova, sem mudança nos dados salvos, então é um aumento menor sobre a 0.2.0.
+**Escolhido:** `0.3.0` (tag `v0.3.0`). É uma tela nova, sem mudança nos dados salvos, então é um aumento menor sobre a 0.2.0.
 
 **D6. Que caminho e que ícone o item de menu usa?**
-**Recomendado:** caminho `resumo` e ícone `◔`. O caminho é curto e em português, como os outros. O ícone é um caractere geométrico da mesma família de `◧`, `◈` e `◎` que sugere uma fatia, sem asset novo.
+**Escolhido:** caminho `resumo` e ícone `◔`. O caminho é curto e em português, como os outros. O ícone é um caractere geométrico da mesma família de `◧`, `◈` e `◎` que sugere uma fatia, sem asset novo.
 
 **D7. O "R$ 614,05" do intent deve ser corrigido?**
-**Recomendado:** sim. R$ 614,55 é a soma das despesas de exemplo e o valor que o teste existente confere. Corrigir o número em `intent.md` / `intent.pt-BR.md` na próxima edição do intent, como o spec de Metas já tinha apontado. Nenhum requisito muda.
+**Escolhido:** sim. R$ 614,55 é a soma das despesas de exemplo e o valor que o teste existente confere. Corrigir o número em `intent.md` / `intent.pt-BR.md` na próxima edição do intent, como o spec de Metas já tinha apontado. Nenhum requisito muda.

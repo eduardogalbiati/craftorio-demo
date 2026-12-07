@@ -122,22 +122,22 @@ Styles (`src/style.css`, additions only): `.summary-list` rows laid out like `.g
 ## Open questions
 
 **D1. How is the share rounded to a whole number?**
-**Recommended:** to the nearest whole number (`Math.round` on cents), with `< 1%` for a non-zero share that rounds to 0. It is the most faithful reading of a share (Transporte's 4.70% shows as 5%, not 4%), and it still gives the intent's example "Alimentação 54%". Rounding down like `goalPercent` suits a goal threshold, not a share.
+**Chosen:** to the nearest whole number (`Math.round` on cents), with `< 1%` for a non-zero share that rounds to 0. It is the most faithful reading of a share (Transporte's 4.70% shows as 5%, not 4%), and it still gives the intent's example "Alimentação 54%". Rounding down like `goalPercent` suits a goal threshold, not a share.
 
 **D2. What kind of chart?**
-**Recommended:** one horizontal bar per category row, whose width is its share of the total, in the category colour. Bars of a common length are easier to compare than the segments of one stacked bar or the slices of a donut, they sit next to the text they illustrate, and they need only HTML/CSS (intent D6).
+**Chosen:** one horizontal bar per category row, whose width is its share of the total, in the category colour. Bars of a common length are easier to compare than the segments of one stacked bar or the slices of a donut, they sit next to the text they illustrate, and they need only HTML/CSS (intent D6).
 
 **D3. What happens to the month's expenses whose category does not exist?**
-**Recommended:** count them in a grey `Sem categoria` row, shown only when non-zero. Despesas already counts them in its total, so leaving them out would break the promise that the categories add up to the total.
+**Chosen:** count them in a grey `Sem categoria` row, shown only when non-zero. Despesas already counts them in its total, so leaving them out would break the promise that the categories add up to the total.
 
 **D4. In a month with no expenses, are the categories listed with R$ 0,00?**
-**Recommended:** no. Only the empty message shows (R10). A list of zeros adds nothing, and the intent asks for a clear empty message.
+**Chosen:** no. Only the empty message shows (R10). A list of zeros adds nothing, and the intent asks for a clear empty message.
 
 **D5. Which version does this release carry?**
-**Recommended:** `0.3.0` (tag `v0.3.0`). It is a new screen with no change to saved data, so it is a minor bump over 0.2.0.
+**Chosen:** `0.3.0` (tag `v0.3.0`). It is a new screen with no change to saved data, so it is a minor bump over 0.2.0.
 
 **D6. Which path and icon does the menu entry use?**
-**Recommended:** path `resumo` and icon `◔`. The path is short and in Portuguese like the others. The icon is a geometric character from the same family as `◧`, `◈` and `◎` that suggests a share, with no new asset.
+**Chosen:** path `resumo` and icon `◔`. The path is short and in Portuguese like the others. The icon is a geometric character from the same family as `◧`, `◈` and `◎` that suggests a share, with no new asset.
 
 **D7. Should the intent's "R$ 614,05" be corrected?**
-**Recommended:** yes. R$ 614,55 is the sum of the sample expenses and what the existing test checks. Fix the figure in `intent.md` / `intent.pt-BR.md` the next time the intent is edited, as the Metas spec already noted. No requirement changes.
+**Chosen:** yes. R$ 614,55 is the sum of the sample expenses and what the existing test checks. Fix the figure in `intent.md` / `intent.pt-BR.md` the next time the intent is edited, as the Metas spec already noted. No requirement changes.
