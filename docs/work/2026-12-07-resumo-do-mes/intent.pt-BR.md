@@ -1,9 +1,10 @@
 ---
 item: 2026-12-07-resumo-do-mes
 stage: intent
-status: draft
+status: accepted
 date: 2026-12-07
 source: intent.md
+approver: Eduardo Galbiati [Cazeh]
 ---
 
 # Intenção: Resumo do mês
