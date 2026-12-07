@@ -71,6 +71,19 @@ describe('monthSummary', () => {
     expect(monthSummary(expenses, SEED.categories, '2026-12').rows.some((r) => r.id === null)).toBe(false);
   });
 
+  it('orders Sem categoria by name when it ties with a category', () => {
+    const expenses = [...SEED.expenses, { id: 'g', date: '2026-12-06', amount: 28.9, categoryId: 'ghost' }];
+    const { rows } = monthSummary(expenses, SEED.categories, '2026-12');
+    expect(rows.slice(-2).map((r) => r.name)).toEqual(['Sem categoria', 'Transporte']);
+  });
+
+  it.each([[null], [undefined]])('puts a month expense with categoryId %s in Sem categoria', (categoryId) => {
+    const expenses = [...SEED.expenses, { id: 'g', date: '2026-12-06', amount: 100, categoryId }];
+    const { total, rows } = monthSummary(expenses, SEED.categories, '2026-12');
+    expect(cents(rows.find((r) => r.id === null).spent)).toBe(10000);
+    expect(sumCents(rows)).toBe(cents(total));
+  });
+
   it('is all zeros for a month without expenses', () => {
     const { total, rows } = monthSummary(SEED.expenses, SEED.categories, '2027-01');
     expect(total).toBe(0);
