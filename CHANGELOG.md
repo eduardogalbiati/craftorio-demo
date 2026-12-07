@@ -2,6 +2,13 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y.z] - YYYY-MM-DD` section per release, with `### Added`, `### Changed` and `### Fixed` under it. The documents portal reads these headings.
 
+## [0.3.0] - 2026-12-07
+
+### Added
+
+- Resumo do mês: the month total and one row per category with its amount, its share of the total and a bar, largest first; the last item of the side menu.
+- No change to saved data: browsers with data saved by 0.1.0 or 0.2.0 show their own summary.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
