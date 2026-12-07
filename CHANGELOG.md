@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 
 ### Added
 
-- Resumo do mês: the month total and one row per category with its amount, its share of the total and a bar, largest first; the last item of the side menu.
+- Resumo do mês: the month total, a column chart of the categories with spending (headline: the largest share) and a table with each category's expenses, amount, share of the total and a bar, largest first, with a total row; the last item of the side menu.
 - No change to saved data: browsers with data saved by 0.1.0 or 0.2.0 show their own summary.
 
 ## [0.2.0] - 2026-12-06

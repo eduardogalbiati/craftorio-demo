@@ -77,14 +77,37 @@ section:first-of-type > .section-title { margin-top: 0; }
 .goal-form input { width: 140px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 .goal-form input:focus-visible, .goal button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .goal.unset .muted { margin: 0; }
-/* Resumo do mês: one row per category (dot, name, share bar, amount, percent); bar colour inline. */
+/* Resumo do mês: a column chart (heights and colours inline) and a table-like list, one row per
+   category (dot, name, expenses, amount, share bar, percent) between a head and a total foot. */
+.summary-chart { margin: 0 0 16px; padding: 20px 24px 18px; }
+.summary-chart figcaption { margin: 0 0 24px; }
+.summary-chart-title { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.summary-chart figcaption .muted { display: block; font-size: 13px; }
+.summary-plot { display: grid; grid-template-columns: 64px 1fr; }
+.summary-yaxis { height: 240px; display: flex; flex-direction: column; justify-content: space-between; padding-right: 10px; font-size: 12px; color: var(--muted); text-align: right; }
+.summary-yaxis span { display: block; height: 0; line-height: 0; white-space: nowrap; }
+.summary-area { position: relative; min-width: 0; }
+.summary-grid { position: absolute; top: 0; left: 0; right: 0; height: 240px; border-top: 1px solid var(--line); background-image: linear-gradient(to top, var(--line) 1px, transparent 1px); background-size: 100% 60px; }
+.summary-cols { position: relative; list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-around; gap: 8px; }
+.summary-cols li { flex: 1; min-width: 0; max-width: 160px; text-align: center; }
+.summary-col { height: 240px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.summary-col strong { font-size: 13px; margin-bottom: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.summary-col-bar { width: 56px; max-width: 100%; border-radius: 8px 8px 0 0; }
+.summary-col-name { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.summary-col-share { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.summary-table { overflow: hidden; }
 .summary-list { list-style: none; margin: 0; padding: 0; }
-.summary-row { display: grid; grid-template-columns: 18px minmax(120px, 1fr) minmax(120px, 2fr) 110px 52px; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.summary-row, .summary-head, .summary-foot { display: grid; grid-template-columns: 18px minmax(120px, 1fr) 72px 110px minmax(120px, 1.4fr) 44px; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.summary-head { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #fafbfe; }
+.summary-foot { border-bottom: 0; border-top: 1px solid var(--line); font-weight: 600; background: #fafbfe; }
 .summary-row:last-child { border-bottom: 0; }
 .summary-row .dot { grid-column: 1; margin-right: 0; }
 .summary-name { grid-column: 2; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.summary-amount, .summary-percent { text-align: right; font-variant-numeric: tabular-nums; }
+.summary-head .summary-name, .summary-foot .summary-name { grid-column: 1 / 3; }
+.summary-count, .summary-amount, .summary-percent { text-align: right; font-variant-numeric: tabular-nums; }
+.summary-count { grid-column: 3; }
 .summary-amount { grid-column: 4; }
-.summary-percent { grid-column: 5; color: var(--muted); font-size: 13px; }
-.share-bar { grid-column: 3; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.summary-percent { grid-column: 6; font-size: 13px; }
+.summary-share-head { grid-column: 5 / 7; }
+.share-bar { grid-column: 5; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .share-bar > span { display: block; height: 100%; border-radius: 4px; }

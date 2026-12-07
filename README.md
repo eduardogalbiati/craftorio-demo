@@ -19,7 +19,7 @@ npm run build   # dist/, served by GitHub Pages
 - `src/store.js`: categories, expenses and monthly goals per category in `localStorage`, seeded with sample data.
 - `src/goals.js`: goal arithmetic with no DOM (month spent, status ok / near / over, percentage, valid goals).
 - `src/summary.js`: month summary arithmetic with no DOM (month total, spent and share per category).
-- `src/views/`: one file per screen (Despesas, Categorias, Metas, Resumo do mês). Metas shows each goal with a progress bar and lets you set, change or remove a goal. Resumo do mês shows the month total and, per category, the amount, its share and a bar.
+- `src/views/`: one file per screen (Despesas, Categorias, Metas, Resumo do mês). Metas shows each goal with a progress bar and lets you set, change or remove a goal. Resumo do mês shows the month total, a column chart per category and a table with, per category, the expenses, the amount, its share and a bar.
 - `tests/`: one test file per module or screen.
 
 ## Flow

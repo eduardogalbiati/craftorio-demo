@@ -21,24 +21,28 @@ export function shareLabel(spent, total) {
   return percent === 0 ? '< 1%' : `${percent}%`;
 }
 
-// { total, rows }: rows sorted by spent (descending), then by name; `share` is unrounded, for bar widths.
+// { total, count, rows }: rows sorted by spent (descending), then by name; `share` is unrounded,
+// for bar widths; `count` is the number of the month's expenses (per row and in all).
 export function monthSummary(expenses, categories, month) {
   const monthExpenses = expenses.filter((e) => monthOf(e.date) === month);
   const total = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
-  const row = (category, spent) => ({
+  const row = (category, spent, count) => ({
     id: category.id,
     name: category.name,
     color: category.color,
     spent,
+    count,
     percent: sharePercent(spent, total),
     share: cents(total) === 0 ? 0 : (cents(spent) * 100) / cents(total),
   });
+  const countOf = (categoryId) => monthExpenses.filter((e) => e.categoryId === categoryId).length;
 
-  const rows = categories.map((c) => row(c, monthSpent(expenses, c.id, month)));
+  const rows = categories.map((c) => row(c, monthSpent(expenses, c.id, month), countOf(c.id)));
   const ids = new Set(categories.map((c) => c.id));
-  const orphan = monthExpenses.filter((e) => !ids.has(e.categoryId)).reduce((sum, e) => sum + e.amount, 0);
-  if (cents(orphan) !== 0) rows.push(row(UNCATEGORIZED, orphan));
+  const orphans = monthExpenses.filter((e) => !ids.has(e.categoryId));
+  const orphan = orphans.reduce((sum, e) => sum + e.amount, 0);
+  if (cents(orphan) !== 0) rows.push(row(UNCATEGORIZED, orphan, orphans.length));
 
   rows.sort((a, b) => cents(b.spent) - cents(a.spent) || byName(a, b));
-  return { total, rows };
+  return { total, count: monthExpenses.length, rows };
 }
