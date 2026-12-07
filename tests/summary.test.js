@@ -12,6 +12,22 @@ describe('monthSummary', () => {
     expect(cents(total)).toBe(61455);
   });
 
+  it('leaves an expense of another month out of the total and of its category row', () => {
+    const expenses = [...SEED.expenses, { id: 'nov', date: '2026-11-30', amount: 500, categoryId: 'food' }];
+    const { total, rows } = monthSummary(expenses, SEED.categories, '2026-12');
+    expect(cents(total)).toBe(61455);
+    expect(cents(rows.find((r) => r.id === 'food').spent)).toBe(33490);
+  });
+
+  it('sorts a small Sem categoria row by its amount, after larger categories', () => {
+    const expenses = [...SEED.expenses, { id: 'g', date: '2026-12-06', amount: 1.5, categoryId: 'ghost' }];
+    const { total, rows } = monthSummary(expenses, SEED.categories, '2026-12');
+    expect(rows.map((r) => r.name)).toEqual(['Alimentação', 'Casa', 'Lazer', 'Transporte', 'Sem categoria']);
+    expect(rows.at(-1)).toMatchObject({ id: null, spent: 1.5, percent: 0 });
+    expect(cents(total)).toBe(61605);
+    expect(sumCents(rows)).toBe(61605);
+  });
+
   it('gives one row per category, largest first, summing to the total', () => {
     const { total, rows } = monthSummary(SEED.expenses, SEED.categories, '2026-12');
     expect(rows.map((r) => r.name)).toEqual(['Alimentação', 'Casa', 'Lazer', 'Transporte']);
