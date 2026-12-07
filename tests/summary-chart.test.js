@@ -60,4 +60,44 @@ describe('Resumo do mês chart and table', () => {
     expect(count).toBe(6);
     expect(rows.find((r) => r.id === null).count).toBe(1);
   });
+
+  it('falls back to the default colour on a chart column with a non-hex colour', () => {
+    const state = structuredClone(SEED);
+    state.categories.find((c) => c.id === 'food').color = 'red;background:url(x)';
+    mount(state);
+    const col = el.querySelector('.summary-col-bar');
+    expect(col.getAttribute('style')).not.toContain('url(');
+    expect(col.style.background).toBe('rgb(100, 116, 139)');
+  });
+
+  it('keeps a name with quotes and markup inside the title attributes', () => {
+    const state = structuredClone(SEED);
+    const name = '"><img src=x onerror=alert(1)> "Mercado"';
+    state.categories.find((c) => c.id === 'food').name = name;
+    mount(state);
+    expect(el.querySelector('#view img')).toBeNull();
+    expect(el.querySelector('#view [onerror]')).toBeNull();
+    expect(el.querySelector('.summary-col-name').getAttribute('title')).toBe(name);
+    expect(el.querySelector('[data-category="food"] .summary-name').getAttribute('title')).toBe(name);
+    expect(text(el.querySelector('.summary-chart-title'))).toBe(`${name} concentra 54% do gasto do mês`.replace(/\s+/g, ' '));
+  });
+
+  it('names Sem categoria in the headline when it is the largest share', () => {
+    const state = structuredClone(SEED);
+    state.expenses.push({ id: 'x', date: '2026-12-06', description: 'Antiga', amount: 1000, categoryId: 'gone' });
+    mount(state);
+    expect(text(el.querySelector('.summary-chart-title'))).toBe('Sem categoria concentra 62% do gasto do mês');
+    expect(text(el.querySelector('.summary-col-name'))).toBe('Sem categoria');
+  });
+
+  it('shows < 1% for a share that rounds to zero, in the table and the chart', () => {
+    const state = structuredClone(SEED);
+    state.categories.push({ id: 'pets', name: 'Pets', color: '#abcdef' });
+    state.expenses.push({ id: 'p', date: '2026-12-05', description: 'Ração', amount: 1, categoryId: 'pets' });
+    mount(state);
+    const row = el.querySelector('[data-testid="summary-row"][data-category="pets"]');
+    expect(text(row.querySelector('[data-testid="summary-percent"]'))).toBe('< 1%');
+    expect(row.querySelector('.share-bar')).not.toBeNull();
+    expect([...el.querySelectorAll('.summary-col-share')].map(text).at(-1)).toBe('< 1%');
+  });
 });
