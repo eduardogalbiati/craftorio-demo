@@ -48,7 +48,7 @@ Once the item is done, the owner can check all of this in the published app:
 ## Constraints
 
 - **No backend.** The app is a static site published on GitHub Pages, and all data lives in the browser's `localStorage`.
-- **Saved data keeps working.** States saved by 0.1.0 (no goals) and by 0.2.0 must open the summary without errors. The item does not change the saved format.
+- **Saved data keeps working.** This is a commitment the app already makes, not a new request of the owner: `CHANGELOG.md` (0.2.0) says browsers with data saved by 0.1.0 keep their data, and `src/store.js` treats `goals` as optional. States saved by 0.1.0 (no goals) and by 0.2.0 must open the summary without errors. It costs this item nothing extra, because the summary reads only categories and expenses, which both formats have, and it does not change the saved format.
 - **Despesas, Categorias and Metas must not change**: not their behaviour and not their tests. The default route stays Despesas (`ROUTES[0]`).
 - **The numbers must agree** with the rest of the app: an expense belongs to the month of its date (`YYYY-MM`), the current month comes from today's date, and amounts are summed the same way Despesas and Metas sum them.
 - **Amounts in reais**, shown with the app's money format (pt-BR, BRL). The interface text is in Portuguese.

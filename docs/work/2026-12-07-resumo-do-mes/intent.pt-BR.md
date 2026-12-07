@@ -48,7 +48,7 @@ Quando o item estiver pronto, o dono consegue conferir tudo isto no app publicad
 ## Restrições
 
 - **Sem backend.** O app é um site estático publicado no GitHub Pages, e todos os dados ficam no `localStorage` do navegador.
-- **Dados salvos continuam funcionando.** Estados salvos pela 0.1.0 (sem metas) e pela 0.2.0 precisam abrir o resumo sem erros. O item não muda o formato salvo.
+- **Dados salvos continuam funcionando.** Este é um compromisso que o app já assume, não um pedido novo do dono: o `CHANGELOG.md` (0.2.0) diz que navegadores com dados salvos pela 0.1.0 mantêm seus dados, e o `src/store.js` trata `goals` como opcional. Estados salvos pela 0.1.0 (sem metas) e pela 0.2.0 precisam abrir o resumo sem erros. Isso não custa nada a mais a este item, porque o resumo só lê categorias e despesas, que existem nos dois formatos, e não muda o formato salvo.
 - **Despesas, Categorias e Metas não podem mudar**: nem o comportamento nem os testes. A rota padrão continua sendo Despesas (`ROUTES[0]`).
 - **Os números precisam bater** com o resto do app: uma despesa pertence ao mês da sua data (`YYYY-MM`), o mês atual vem da data de hoje, e os valores são somados do mesmo jeito que Despesas e Metas somam.
 - **Valores em reais**, no formato de dinheiro do app (pt-BR, BRL). O texto da interface é em português.
