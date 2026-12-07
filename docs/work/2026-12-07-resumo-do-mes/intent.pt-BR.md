@@ -60,25 +60,25 @@ Quando o item estiver pronto, o dono consegue conferir tudo isto no app publicad
 ## Perguntas em aberto
 
 **D1. O resumo mostra só o mês atual, ou a pessoa pode ver meses anteriores?**
-**Recommended:** só o mês atual, como Despesas e Metas. O dono disse "no mês", e o app ainda não tem navegação entre meses em lugar nenhum. Ver meses passados é uma necessidade separada para as três telas. Observação: no começo do mês (hoje é 7 de dezembro) o resumo terá pouca coisa.
+**Escolhido:** só o mês atual, como Despesas e Metas. O dono disse "no mês", e o app ainda não tem navegação entre meses em lugar nenhum. Ver meses passados é uma necessidade separada para as três telas. Observação: no começo do mês (hoje é 7 de dezembro) o resumo terá pouca coisa.
 
 **D2. Categorias sem gasto no mês aparecem?**
-**Recommended:** sim na lista, com R$ 0,00 e depois das outras, mas não no gráfico, onde uma fatia zero seria invisível de qualquer jeito. A pessoa vê que a categoria existe e não levou nada.
+**Escolhido:** sim na lista, com R$ 0,00 e depois das outras, mas não no gráfico, onde uma fatia zero seria invisível de qualquer jeito. A pessoa vê que a categoria existe e não levou nada.
 
 **D3. Além do valor, cada categoria mostra sua fatia do total do mês?**
-**Recommended:** sim, como percentual inteiro (Alimentação 54%). "Para onde foi meu dinheiro" é uma pergunta sobre proporções, e o percentual é o que o gráfico mostra visualmente.
+**Escolhido:** sim, como percentual inteiro (Alimentação 54%). "Para onde foi meu dinheiro" é uma pergunta sobre proporções, e o percentual é o que o gráfico mostra visualmente.
 
 **D4. Em que ordem as categorias aparecem?**
-**Recommended:** pelo valor gasto, do maior para o menor, e por nome (pt-BR, como em Categorias) quando dois valores forem iguais. A resposta a "para onde foi" vem primeiro.
+**Escolhido:** pelo valor gasto, do maior para o menor, e por nome (pt-BR, como em Categorias) quando dois valores forem iguais. A resposta a "para onde foi" vem primeiro.
 
 **D5. O resumo mostra também as metas?**
-**Recommended:** não. Metas já mostra as metas com suas barras, e o dono pediu só o gasto por categoria. Deixar as metas de fora mantém a tela simples e Metas sem mudança.
+**Escolhido:** não. Metas já mostra as metas com suas barras, e o dono pediu só o gasto por categoria. Deixar as metas de fora mantém a tela simples e Metas sem mudança.
 
 **D6. Que tipo de gráfico, e pode entrar uma biblioteca de gráficos?**
-**Recommended:** o tipo de gráfico é decisão da spec, mas ele precisa facilitar a comparação da fatia de cada categoria e usar as cores das categorias. Sem biblioteca: o app não tem dependências de runtime, e um único gráfico pode ser feito com HTML/CSS ou SVG inline. Isso mantém o bundle pequeno e evita uma dependência nova para manter.
+**Escolhido:** o tipo de gráfico é decisão da spec, mas ele precisa facilitar a comparação da fatia de cada categoria e usar as cores das categorias. Sem biblioteca: o app não tem dependências de runtime, e um único gráfico pode ser feito com HTML/CSS ou SVG inline. Isso mantém o bundle pequeno e evita uma dependência nova para manter.
 
 **D7. Onde Resumo do mês entra no menu?**
-**Recommended:** por último, depois de Metas. A ordem atual e a tela padrão (Despesas) não mudam, e os testes existentes ficam como estão.
+**Escolhido:** por último, depois de Metas. A ordem atual e a tela padrão (Despesas) não mudam, e os testes existentes ficam como estão.
 
 **D8. A pessoa pode clicar numa categoria do resumo para ver as despesas dela?**
-**Recommended:** não neste item. Despesas não tem filtro por categoria hoje, então isso exigiria mudar Despesas, o que é uma restrição aqui. Pode ser um item futuro.
+**Escolhido:** não neste item. Despesas não tem filtro por categoria hoje, então isso exigiria mudar Despesas, o que é uma restrição aqui. Pode ser um item futuro.

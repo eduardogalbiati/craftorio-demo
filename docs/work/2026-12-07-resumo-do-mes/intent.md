@@ -60,25 +60,25 @@ Once the item is done, the owner can check all of this in the published app:
 ## Open questions
 
 **D1. Does the summary show only the current month, or can the person look at past months?**
-**Recommended:** only the current month, the same as Despesas and Metas. The owner said "no mês", and the app has no month navigation anywhere yet. Browsing past months is a separate need for all three screens. Note that early in a month (today is 7 December) the summary will have little in it.
+**Chosen:** only the current month, the same as Despesas and Metas. The owner said "no mês", and the app has no month navigation anywhere yet. Browsing past months is a separate need for all three screens. Note that early in a month (today is 7 December) the summary will have little in it.
 
 **D2. Do categories with no spending in the month appear?**
-**Recommended:** yes in the list, with R$ 0,00 and after the others, but not in the chart, where a zero part is invisible anyway. The person sees that the category exists and took nothing.
+**Chosen:** yes in the list, with R$ 0,00 and after the others, but not in the chart, where a zero part is invisible anyway. The person sees that the category exists and took nothing.
 
 **D3. Besides the amount, does each category show its share of the month's total?**
-**Recommended:** yes, as a whole-number percentage (Alimentação 54%). "Where did my money go" is a question about proportions, and the percentage is what the chart shows visually.
+**Chosen:** yes, as a whole-number percentage (Alimentação 54%). "Where did my money go" is a question about proportions, and the percentage is what the chart shows visually.
 
 **D4. In what order are the categories listed?**
-**Recommended:** by amount spent, largest first, and by name (pt-BR, as on Categorias) when two amounts are equal. The answer to "where did it go" comes first.
+**Chosen:** by amount spent, largest first, and by name (pt-BR, as on Categorias) when two amounts are equal. The answer to "where did it go" comes first.
 
 **D5. Does the summary show goals as well?**
-**Recommended:** no. Metas already shows the goals with their bars, and the owner asked only for spending per category. Keeping goals out keeps the screen simple and leaves Metas unchanged.
+**Chosen:** no. Metas already shows the goals with their bars, and the owner asked only for spending per category. Keeping goals out keeps the screen simple and leaves Metas unchanged.
 
 **D6. What kind of chart, and can a chart library be added?**
-**Recommended:** the chart kind is a spec decision, but it must make each category's share easy to compare and use the category colours. No library: the app has no runtime dependencies, and a single chart can be drawn with HTML/CSS or inline SVG. That keeps the bundle small and avoids a new dependency to maintain.
+**Chosen:** the chart kind is a spec decision, but it must make each category's share easy to compare and use the category colours. No library: the app has no runtime dependencies, and a single chart can be drawn with HTML/CSS or inline SVG. That keeps the bundle small and avoids a new dependency to maintain.
 
 **D7. Where does Resumo do mês go in the menu?**
-**Recommended:** last, after Metas. The existing order and the default screen (Despesas) do not move, and the existing tests stay as they are.
+**Chosen:** last, after Metas. The existing order and the default screen (Despesas) do not move, and the existing tests stay as they are.
 
 **D8. Can the person click a category in the summary to see its expenses?**
-**Recommended:** not in this item. Despesas has no category filter today, so this would mean changing Despesas, which is a constraint here. It can be a later item.
+**Chosen:** not in this item. Despesas has no category filter today, so this would mean changing Despesas, which is a constraint here. It can be a later item.
