@@ -1,8 +1,9 @@
 ---
 item: 2026-12-07-resumo-do-mes
 stage: plan
-status: draft
+status: accepted
 date: 2026-12-07
+approver: Eduardo Galbiati [Cazeh]
 ---
 
 # Plano: Resumo do mês
