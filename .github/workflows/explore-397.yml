@@ -1,0 +1,32 @@
+name: Explore 397
+
+# Exploratory test of Craftorio #397/#402 (2026-12-08): one quick job that fails, one slow job.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quick check
+        run: |
+          if [ ! -f explore-ok.txt ]; then
+            echo "ERROR: explore-ok.txt is missing at the repository root. Create it with the single line: ok"
+            exit 1
+          fi
+          if [ "${{ github.run_attempt }}" = "1" ]; then
+            echo "Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint quick"
+            exit 1
+          fi
+          echo "quick ok"
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Slow job
+        run: |
+          sleep 150
+          echo "slow ok"
