@@ -6,6 +6,8 @@ Live: https://eduardogalbiati.github.io/craftorio-demo/
 
 ## Run it
 
+Requires Node 22 or newer.
+
 ```sh
 npm install
 npm run dev     # http://localhost:5173
