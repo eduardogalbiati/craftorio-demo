@@ -23,7 +23,7 @@ npm run build   # dist/, served by GitHub Pages
 
 ## Flow
 
-- Every change goes through a pull request to `main`; CI runs the tests and the build on it.
+- Every change goes through a pull request to `main`; CI runs the tests and the build on it (Node 22).
 - A release is a tag `vX.Y.Z` on `main`; the Deploy workflow publishes that tag to GitHub Pages.
 - The work items' documents (intent, spec, plan, test) live in `docs/work/<item>/`. A plan ends with a `## Progress` table (`| Step | Status | Run | Commit / PR | Issue |`, one row per step), which Craftorio's `sdlc-record` fills after each run.
 - `CHANGELOG.md` follows Keep a Changelog: `## [x.y.z] - YYYY-MM-DD`, then `### Added` / `### Changed` / `### Fixed`.
