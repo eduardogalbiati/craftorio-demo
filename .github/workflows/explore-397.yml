@@ -1,6 +1,7 @@
 name: Explore 397
 
 # Exploratory test of Craftorio #397/#402 (2026-12-08): one quick job that fails, one slow job.
+# The runner-failure line is base64 so the step's printed script does not contain it.
 on:
   pull_request:
 
@@ -13,13 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Quick check
+        env:
+          RUNNER_MSG: RXJyb3IgcmVzcG9uc2UgZnJvbSBkYWVtb246IGZhaWxlZCB0byBzZXQgdXAgY29udGFpbmVyIG5ldHdvcmtpbmc6IGRyaXZlciBmYWlsZWQgcHJvZ3JhbW1pbmcgZXh0ZXJuYWwgY29ubmVjdGl2aXR5IG9uIGVuZHBvaW50IHF1aWNr
         run: |
           if [ ! -f explore-ok.txt ]; then
             echo "ERROR: explore-ok.txt is missing at the repository root. Create it with the single line: ok"
             exit 1
           fi
           if [ "${{ github.run_attempt }}" = "1" ]; then
-            echo "Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint quick"
+            echo "$RUNNER_MSG" | base64 -d; echo
             exit 1
           fi
           echo "quick ok"
