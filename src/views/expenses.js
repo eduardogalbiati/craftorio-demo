@@ -32,7 +32,7 @@ export function renderExpenses(root, store, { month }) {
     <form class="card add-form" data-testid="add-expense">
       <input name="date" type="date" required aria-label="Data" value="${month}-01" />
       <input name="description" placeholder="Descrição" required aria-label="Descrição" />
-      <input name="amount" type="number" step="0.01" min="0.01" placeholder="Valor" required aria-label="Valor" />
+      <input name="amount" type="text" inputmode="decimal" placeholder="Valor" required aria-label="Valor" />
       <select name="categoryId" aria-label="Categoria">${options}</select>
       <button type="submit">Adicionar</button>
       <p class="form-error" role="alert" hidden></p>
