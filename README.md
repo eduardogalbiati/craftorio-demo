@@ -8,9 +8,10 @@ Live: https://eduardogalbiati.github.io/craftorio-demo/
 
 ```sh
 npm install
-npm run dev     # http://localhost:5173
-npm test        # unit tests (Vitest + jsdom)
-npm run build   # dist/, served by GitHub Pages
+npm run dev         # http://localhost:5173
+npm test            # unit tests (Vitest + jsdom)
+npm run test:watch  # tests on every save
+npm run build       # dist/, served by GitHub Pages
 ```
 
 ## How it is built

@@ -4,8 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 
 ## [Unreleased]
 
+### Added
+
+- Categorias: each category shows the total spent in it across all months, in reais.
+
 ### Changed
 
+- Metas: a goal turns yellow ("Perto do limite") from 90% of it instead of 80%; a goal at 85% now reads "Dentro da meta".
 - Internal: the expense checks moved out of the store into `src/expense.js` (`validateExpense`), with no change in what is accepted or refused.
 - Internal: `escapeHtml` moved out of `src/format.js` into its own module, `src/html.js`, with no change in the rendered screens.
 
