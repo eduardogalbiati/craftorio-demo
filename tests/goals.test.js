@@ -32,7 +32,11 @@ describe('goal arithmetic', () => {
   it.each([
     [0, 800, 'ok'],
     [639.99, 800, 'ok'],
-    [640, 800, 'near'],
+    // the warning starts at 90% of the goal (#68): 80% and 85% are still within it
+    [640, 800, 'ok'],
+    [680, 800, 'ok'],
+    [719.99, 800, 'ok'],
+    [720, 800, 'near'],
     [800, 800, 'near'],
     [800.01, 800, 'over'],
   ])('goalStatus(%s, %s) is %s', async (spent, goal, status) => {
