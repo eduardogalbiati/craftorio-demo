@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 
 ## [Unreleased]
 
+### Added
+
+- Categorias: each category shows the total spent in it across all months, in reais.
+
 ### Changed
 
 - Internal: the expense checks moved out of the store into `src/expense.js` (`validateExpense`), with no change in what is accepted or refused.

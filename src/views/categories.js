@@ -1,12 +1,15 @@
-// The Categorias screen: the categories, how many expenses each has, and a form to add one.
+// The Categorias screen: the categories, how many expenses each has, the total spent in each
+// (all months, in reais) and a form to add one.
 // The list shows the categories by name, A to Z, ignoring case and accents (pt-BR); the
 // stored order (used by Despesas, Metas and the expense form's select) stays untouched.
-import { escapeHtml } from '../format.js';
+import { escapeHtml, formatMoney } from '../format.js';
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' });
 
 export function renderCategories(root, store) {
-  const count = (id) => store.expenses().filter((e) => e.categoryId === id).length;
+  const expensesOf = (id) => store.expenses().filter((e) => e.categoryId === id);
+  const count = (id) => expensesOf(id).length;
+  const total = (id) => expensesOf(id).reduce((sum, e) => sum + e.amount, 0);
   const categories = [...store.categories()].sort(byName);
 
   root.innerHTML = `
@@ -24,6 +27,7 @@ export function renderCategories(root, store) {
         <span class="dot" style="background:${c.color}"></span>
         <span class="grow">${escapeHtml(c.name)}</span>
         <span class="muted">${count(c.id)} despesa${count(c.id) === 1 ? '' : 's'}</span>
+        <strong class="num" data-testid="category-total">${formatMoney(total(c.id))}</strong>
       </li>`).join('')}
     </ul>
   `;
