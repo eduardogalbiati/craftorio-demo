@@ -49,6 +49,24 @@ describe('app shell', () => {
     form.dispatchEvent(new Event('submit', { cancelable: true }));
     expect(el.querySelectorAll('[data-testid="expense-row"]')).toHaveLength(6);
   });
+
+  // #75: the amount field keeps a decimal comma, as Brazilian users type it, and the form sends it.
+  it('adds an expense whose amount is typed with a decimal comma', () => {
+    mountApp(el, createStore(memoryStorage()), { location: { hash: '' }, today });
+    const form = el.querySelector('[data-testid="add-expense"]');
+    const field = (name) => form.elements.namedItem(name);
+    field('date').value = '2026-12-06';
+    field('description').value = 'Pão de queijo';
+    field('amount').value = '12,50';
+    field('categoryId').value = 'food';
+    expect(field('amount').value).toBe('12,50');
+    expect(form.checkValidity()).toBe(true);
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(el.querySelector('.form-error').hidden).toBe(true);
+    const row = [...el.querySelectorAll('[data-testid="expense-row"]')].find((r) => r.textContent.includes('Pão de queijo'));
+    expect(row.querySelectorAll('td')[3].textContent).toBe(formatMoney(12.5));
+    expect(formatMoney(12.5)).toMatch(/^R\$\s12,50$/);
+  });
   // Accessibility snapshot of a bar at 85%: the warning starts at 90% (#68), so it is still within its goal.
   // It runs everywhere, not only on the CI runner, so the threshold is checked before the pull request.
   it('reads a bar at 85% of its goal aloud as within it', () => {
