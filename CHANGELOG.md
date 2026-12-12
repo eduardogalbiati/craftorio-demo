@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y.z] - YYYY-MM-DD` section per release, with `### Added`, `### Changed` and `### Fixed` under it. The documents portal reads these headings.
 
+## [Unreleased]
+
+### Added
+
+- Categorias: each category shows the total spent in it across all months, in reais.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
