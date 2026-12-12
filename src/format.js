@@ -19,5 +19,3 @@ export function monthLabel(month) {
   const label = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
   return label.charAt(0).toLocaleUpperCase('pt-BR') + label.slice(1);
 }
-
-export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

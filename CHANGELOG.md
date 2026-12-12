@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 ### Changed
 
 - Internal: the expense checks moved out of the store into `src/expense.js` (`validateExpense`), with no change in what is accepted or refused.
+- Internal: `escapeHtml` moved out of `src/format.js` into its own module, `src/html.js`, with no change in the rendered screens.
 
 ## [0.2.0] - 2026-12-06
 

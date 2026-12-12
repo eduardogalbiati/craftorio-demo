@@ -1,7 +1,8 @@
 // The Metas screen: one monthly goal per category, the month spent against it with a progress bar
 // (ok / near / over), and the categories without a goal under "Sem meta", each with a form to set one.
 // A goal row's "Alterar" swaps its buttons for the same form, filled with the current goal.
-import { escapeHtml, formatMoney, monthLabel } from '../format.js';
+import { formatMoney, monthLabel } from '../format.js';
+import { escapeHtml } from '../html.js';
 import { goalPercent, goalRemaining, goalStatus, monthSpent, validGoals } from '../goals.js';
 
 const STATUS_TEXT = { ok: 'Dentro da meta', near: 'Perto do limite', over: 'Acima da meta' };

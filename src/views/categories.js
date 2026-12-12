@@ -1,7 +1,7 @@
 // The Categorias screen: the categories, how many expenses each has, and a form to add one.
 // The list shows the categories by name, A to Z, ignoring case and accents (pt-BR); the
 // stored order (used by Despesas, Metas and the expense form's select) stays untouched.
-import { escapeHtml } from '../format.js';
+import { escapeHtml } from '../html.js';
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' });
 
