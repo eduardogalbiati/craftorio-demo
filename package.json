@@ -4,6 +4,9 @@
   "private": true,
   "description": "A small expense tracker used to demonstrate Craftorio's SDLC flow, from the idea to the release.",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
