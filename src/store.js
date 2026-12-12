@@ -3,6 +3,7 @@
 // A category: { id, name, color }.
 // Goals: { [categoryId]: amount (number of at least one cent, in reais) }, one monthly goal per category.
 import { isGoalAmount } from './goals.js';
+import { validateExpense } from './expense.js';
 // The field is optional: a state saved by 0.1.0 has no `goals`, so every read uses `state.goals ?? {}`.
 
 const KEY = 'craftorio-demo:v1';
@@ -49,12 +50,9 @@ export function createStore(storage = globalThis.localStorage) {
     categories: () => state.categories,
     expenses: () => state.expenses,
     category: (id) => state.categories.find((c) => c.id === id) || null,
-    addExpense({ date, description, amount, categoryId }) {
-      const value = Number(amount);
-      if (!date || !String(description || '').trim() || !(value > 0) || !state.categories.some((c) => c.id === categoryId)) {
-        throw new Error('Preencha data, descrição, valor maior que zero e categoria.');
-      }
-      const expense = { id: nextId('e'), date, description: String(description).trim(), amount: value, categoryId };
+    addExpense(fields) {
+      const clean = validateExpense(fields, state.categories);
+      const expense = { id: nextId('e'), ...clean };
       state.expenses.push(expense);
       save();
       return expense;
