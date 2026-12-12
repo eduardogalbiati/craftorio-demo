@@ -4,9 +4,9 @@ const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 
 export const formatMoney = (value) => money.format(Number(value) || 0);
 
-// '2026-12-05' → '05/12/2026'
+// '2026-12-05' → '05/12/2026'; a date-time such as '2026-12-05T10:30' shows only its date (#57)
 export function formatDate(iso) {
-  const [y, m, d] = String(iso).split('-');
+  const [y, m, d] = String(iso).split('T')[0].split('-');
   return d && m && y ? `${d}/${m}/${y}` : String(iso);
 }
 
