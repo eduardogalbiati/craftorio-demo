@@ -27,8 +27,9 @@ export function goalPercent(spent, goal) {
 }
 
 // What is left of the goal in reais, negative above it; subtracted in whole cents (3.3 - 3.3000000000000003 is 0).
+// A missing goal is read as 0 (#79).
 export function goalRemaining(spent, goal) {
-  return (cents(goal) - cents(spent)) / 100;
+  return (cents(goal ?? 0) - cents(spent)) / 100;
 }
 
 // A usable goal amount: a finite number that is at least one whole cent.

@@ -68,6 +68,15 @@ describe('goal arithmetic', () => {
     expect(goalPercent(spent, goal)).toBe(0);
   });
 
+  // #79: a missing goal gave NaN instead of being read as 0
+  it.each([
+    [10, undefined, -10],
+    [10, null, -10],
+  ])('goalRemaining(%s, %s) reads a missing goal as 0 and is %s', async (spent, goal, remaining) => {
+    const { goalRemaining } = await load();
+    expect(goalRemaining(spent, goal)).toBe(remaining);
+  });
+
   it('keeps only goals of existing categories with a finite amount above zero', async () => {
     const { validGoals } = await load();
     const goals = { food: 800, leisure: 'abc', transport: -5, home: NaN, ghost: 100 };
