@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y.z] - YYYY-MM-DD` section per release, with `### Added`, `### Changed` and `### Fixed` under it. The documents portal reads these headings.
 
+## [Unreleased]
+
+### Changed
+
+- Internal: the expense checks moved out of the store into `src/expense.js` (`validateExpense`), with no change in what is accepted or refused.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
