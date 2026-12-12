@@ -19,9 +19,11 @@ export function goalStatus(spent, goal) {
   return 'ok';
 }
 
-// The share of the goal spent, rounded down: 64 of 70 is 91.
+// The share of the goal spent, rounded down: 64 of 70 is 91. A goal under one cent gives 0 (#77).
 export function goalPercent(spent, goal) {
-  return Math.floor((cents(spent) * 100) / cents(goal));
+  const g = cents(goal);
+  if (g <= 0) return 0;
+  return Math.floor((cents(spent) * 100) / g);
 }
 
 // What is left of the goal in reais, negative above it; subtracted in whole cents (3.3 - 3.3000000000000003 is 0).

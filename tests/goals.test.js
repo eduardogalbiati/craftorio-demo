@@ -58,6 +58,16 @@ describe('goal arithmetic', () => {
     expect(goalPercent(0, 800)).toBe(0);
   });
 
+  // #77: a zero goal gave Infinity, and the goals view showed "Infinity%"
+  it.each([
+    [10, 0],
+    [0, 0],
+    [10, -5],
+  ])('goalPercent(%s, %s) is 0 when the goal is 0 or less', async (spent, goal) => {
+    const { goalPercent } = await load();
+    expect(goalPercent(spent, goal)).toBe(0);
+  });
+
   it('keeps only goals of existing categories with a finite amount above zero', async () => {
     const { validGoals } = await load();
     const goals = { food: 800, leisure: 'abc', transport: -5, home: NaN, ghost: 100 };

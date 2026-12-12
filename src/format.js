@@ -19,7 +19,7 @@ export function formatDate(iso) {
 // '2026-12-05' → '2026-12'
 export const monthOf = (iso) => String(iso).slice(0, 7);
 
-// '2026-12' → 'Dezembro de 2026' (shown under the screen titles: only the first letter is capitalized)
+// '2026-12' → 'Dezembro de 2026': the month name with a capital first letter, then ' de ' and the year (team note)
 export function monthLabel(month) {
   const [y, m] = month.split('-').map(Number);
   const label = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });

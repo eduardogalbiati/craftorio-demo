@@ -35,4 +35,14 @@ describe('format', () => {
     expect(monthLabel('2026-12')).toBe('Dezembro de 2026');
     expect(monthLabel('2027-01')).toBe('Janeiro de 2027');
   });
+
+  // Every month, March included, starts with a capital letter (#76).
+  it('starts every month label from 01 to 12 with an upper-case letter', () => {
+    expect(monthLabel('2026-03')).toBe('Março de 2026');
+    for (let m = 1; m <= 12; m += 1) {
+      const label = monthLabel(`2026-${String(m).padStart(2, '0')}`);
+      expect(label.charAt(0), label).toBe(label.charAt(0).toLocaleUpperCase('pt-BR'));
+      expect(label.charAt(0), label).not.toBe(label.charAt(0).toLocaleLowerCase('pt-BR'));
+    }
+  });
 });
