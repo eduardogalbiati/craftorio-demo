@@ -75,6 +75,16 @@ describe('store.addExpense accepts', () => {
     expect(store.addExpense({ ...valid, amount }).amount).toBe(expected);
   });
 
+  // #75: Brazilian users type a comma as the decimal separator and a dot between thousands.
+  it.each([
+    ['12,50', 12.5],
+    ['9,5', 9.5],
+    ['1.234,56', 1234.56],
+  ])('reads the amount %j, typed with a decimal comma, as the number %j (#75)', (amount, expected) => {
+    const store = createStore(memoryStorage());
+    expect(store.addExpense({ ...valid, amount }).amount).toBe(expected);
+  });
+
   it('keeps the date as given, without checking its format', () => {
     const store = createStore(memoryStorage());
     expect(store.addExpense({ ...valid, date: 'qualquer coisa' }).date).toBe('qualquer coisa');
@@ -104,7 +114,6 @@ describe('store.addExpense refuses', () => {
     ['a null amount', { ...valid, amount: null }],
     ['no amount', { ...valid, amount: undefined }],
     ['a non-numeric amount', { ...valid, amount: 'abc' }],
-    ['an amount with a comma', { ...valid, amount: '9,50' }],
     ['a NaN amount', { ...valid, amount: NaN }],
     ['an unknown category', { ...valid, categoryId: 'nope' }],
     ['no category', { ...valid, categoryId: undefined }],
