@@ -7,7 +7,8 @@ function memoryStorage() {
   return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) };
 }
 
-// The month total card says exactly this today: the label and the amount, nothing else.
+// The month total card shows the label and the amount (the expense count, #58, is
+// covered in expenses-count.test.js).
 describe('Despesas month total card', () => {
   let root;
   beforeEach(() => {
@@ -15,10 +16,11 @@ describe('Despesas month total card', () => {
     root = document.querySelector('main');
   });
 
-  it('shows only the label and the total', () => {
+  it('shows the label and the total', () => {
     renderExpenses(root, createStore(memoryStorage()), { month: '2026-12' });
     const card = root.querySelector('[data-testid="month-total"]');
-    expect(card.children).toHaveLength(2);
-    expect(card.textContent.replace(/\s+/g, ' ').trim()).toBe('Total do mês R$ 614,55');
+    const text = card.textContent.replace(/\s+/g, ' ').trim();
+    expect(text).toContain('Total do mês');
+    expect(text).toContain('R$ 614,55');
   });
 });

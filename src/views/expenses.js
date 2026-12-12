@@ -1,6 +1,12 @@
 // The Despesas screen: the month's expenses, its total, and a form to add one.
 import { escapeHtml, formatDate, formatMoney, monthLabel, monthOf } from '../format.js';
 
+// How many expenses the month has, under its total (#58).
+function expenseCount(n) {
+  if (n === 0) return 'Nenhuma despesa';
+  return `${n} despesa${n === 1 ? '' : 's'}`;
+}
+
 export function renderExpenses(root, store, { month }) {
   const list = store
     .expenses()
@@ -18,6 +24,7 @@ export function renderExpenses(root, store, { month }) {
       <div class="total-card" data-testid="month-total">
         <span class="muted" title="Soma das despesas do mês mostrado">Total do mês</span>
         <strong class="total-value">${formatMoney(total)}</strong>
+        <span class="muted" data-testid="month-count">${expenseCount(list.length)}</span>
       </div>
     </header>
 
