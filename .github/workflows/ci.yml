@@ -23,3 +23,22 @@ jobs:
       - run: npm run build
       - name: Documents portal builds (no private paths or tokens in docs/work)
         run: node scripts/site.cjs --out dist/docs --changelog-from .
+
+  commits:
+    # The team's Git convention: every commit subject of a pull request fits in 50 characters.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Commit subjects up to 50 characters
+        run: |
+          git fetch -q origin "${{ github.base_ref }}"
+          bad=$(git log --format=%s "origin/${{ github.base_ref }}..HEAD" | awk 'length > 50')
+          if [ -n "$bad" ]; then
+            echo "These commit subjects are longer than 50 characters (the team's Git convention):"
+            echo "$bad"
+            exit 1
+          fi
