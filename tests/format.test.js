@@ -16,8 +16,9 @@ describe('format', () => {
     expect(monthOf('2026-12-05')).toBe('2026-12');
   });
 
-  it('names the month as the screen headers show it', () => {
-    expect(monthLabel('2026-12')).toBe('dezembro de 2026');
-    expect(monthLabel('2027-01')).toBe('janeiro de 2027');
+  // Shown under the screen titles: only the first letter is capitalized, "de" stays lowercase (#56).
+  it('names the month as the screen headers show it, capitalized', () => {
+    expect(monthLabel('2026-12')).toBe('Dezembro de 2026');
+    expect(monthLabel('2027-01')).toBe('Janeiro de 2027');
   });
 });
