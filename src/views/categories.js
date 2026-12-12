@@ -1,11 +1,12 @@
-// The Categorias screen: the categories, how many expenses each has, the total spent in each
-// (all months, in reais) and a form to add one.
+// The Categorias screen: how many categories there are (in the subtitle), the categories, how
+// many expenses each has, the total spent in each (all months, in reais) and a form to add one.
 // The list shows the categories by name, A to Z, ignoring case and accents (pt-BR); the
 // stored order (used by Despesas, Metas and the expense form's select) stays untouched.
 import { formatMoney } from '../format.js';
 import { escapeHtml } from '../html.js';
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' });
+const categoryCount = (n) => `${n} categoria${n === 1 ? '' : 's'}`;
 
 export function renderCategories(root, store) {
   const expensesOf = (id) => store.expenses().filter((e) => e.categoryId === id);
@@ -14,7 +15,7 @@ export function renderCategories(root, store) {
   const categories = [...store.categories()].sort(byName);
 
   root.innerHTML = `
-    <header class="page-head"><div><h1>Categorias</h1><p class="muted">Como suas despesas são agrupadas</p></div></header>
+    <header class="page-head"><div><h1>Categorias</h1><p class="muted"><span data-testid="category-count">${categoryCount(categories.length)}</span> · como suas despesas são agrupadas</p></div></header>
 
     <form class="card add-form" data-testid="add-category">
       <input name="name" placeholder="Nova categoria" required aria-label="Nome da categoria" />

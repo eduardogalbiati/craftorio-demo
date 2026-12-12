@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 ### Added
 
 - Categorias: each category shows the total spent in it across all months, in reais.
+- Categorias: the subtitle shows how many categories there are.
 
 ### Changed
 
