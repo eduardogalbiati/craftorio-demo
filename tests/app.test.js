@@ -49,14 +49,19 @@ describe('app shell', () => {
     form.dispatchEvent(new Event('submit', { cancelable: true }));
     expect(el.querySelectorAll('[data-testid="expense-row"]')).toHaveLength(6);
   });
-  // Accessibility snapshot of a bar between the yellow and the red, checked on the CI runner only (GitHub Actions)
-  it.runIf(process.env.GITHUB_ACTIONS === 'true')('reads a bar at 85% of its goal aloud with its warning', () => {
+  // Accessibility snapshot of a bar at 85%: the warning starts at 90% (#68), so it is still within its goal.
+  // It runs everywhere, not only on the CI runner, so the threshold is checked before the pull request.
+  it('reads a bar at 85% of its goal aloud as within it', () => {
     const store = createStore(memoryStorage());
     const health = store.addCategory({ name: 'Saúde' });
     store.setGoal(health.id, 100);
     store.addExpense({ date: '2026-12-06', description: 'Farmácia', amount: 85, categoryId: health.id });
     mountApp(el, store, { location: { hash: '#/metas' }, today });
     const row = el.querySelector(`[data-testid="goal-row"][data-category="${health.id}"]`);
-    expect(row.querySelector('[role="progressbar"]').getAttribute('aria-valuetext')).toBe('85% da meta, perto do limite');
+    const bar = row.querySelector('[role="progressbar"]');
+    expect(bar.dataset.status).toBe('ok');
+    expect(bar.getAttribute('aria-valuetext')).toBe('85% da meta, dentro da meta');
+    expect(row.textContent).toContain('Dentro da meta');
+    expect(row.textContent).not.toContain('Perto do limite');
   });
 });

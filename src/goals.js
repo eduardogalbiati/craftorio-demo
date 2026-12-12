@@ -10,12 +10,12 @@ export function monthSpent(expenses, categoryId, month) {
     .reduce((sum, e) => sum + e.amount, 0);
 }
 
-// 'over' above the goal, 'near' from 80% of it, 'ok' below; compared in whole cents.
+// 'over' above the goal, 'near' from 90% of it, 'ok' below; compared in whole cents.
 export function goalStatus(spent, goal) {
   const s = cents(spent);
   const g = cents(goal);
   if (s > g) return 'over';
-  if (s * 100 >= g * 80) return 'near';
+  if (s * 100 >= g * 90) return 'near';
   return 'ok';
 }
 
