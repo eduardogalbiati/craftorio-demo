@@ -1,5 +1,6 @@
 // The Despesas screen: the month's expenses, its total, and a form to add one.
-import { escapeHtml, formatDate, formatMoney, monthLabel, monthOf } from '../format.js';
+import { formatDate, formatMoney, monthLabel, monthOf } from '../format.js';
+import { escapeHtml } from '../html.js';
 
 // How many expenses the month has, under its total (#58).
 function expenseCount(n) {
