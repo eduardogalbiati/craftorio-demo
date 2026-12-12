@@ -16,8 +16,8 @@ export function renderExpenses(root, store, { month }) {
         <p class="muted">${escapeHtml(monthLabel(month))}</p>
       </div>
       <div class="total-card" data-testid="month-total">
-        <span class="muted">Total do mês</span>
-        <strong>${formatMoney(total)}</strong>
+        <span class="muted" title="Soma das despesas do mês mostrado">Total do mês</span>
+        <strong class="total-value">${formatMoney(total)}</strong>
       </div>
     </header>
 
