@@ -52,10 +52,11 @@ describe('app shell', () => {
   // Accessibility snapshot of a bar between the yellow and the red, checked on the CI runner only (GitHub Actions)
   it.runIf(process.env.GITHUB_ACTIONS === 'true')('reads a bar at 85% of its goal aloud with its warning', () => {
     const store = createStore(memoryStorage());
-    store.setGoal('home', 100);
-    store.addExpense({ date: '2026-12-06', description: 'Gás', amount: 85, categoryId: 'home' });
+    const health = store.addCategory({ name: 'Saúde' });
+    store.setGoal(health.id, 100);
+    store.addExpense({ date: '2026-12-06', description: 'Farmácia', amount: 85, categoryId: health.id });
     mountApp(el, store, { location: { hash: '#/metas' }, today });
-    const row = el.querySelector('[data-testid="goal-row"][data-category="home"]');
+    const row = el.querySelector(`[data-testid="goal-row"][data-category="${health.id}"]`);
     expect(row.querySelector('[role="progressbar"]').getAttribute('aria-valuetext')).toBe('85% da meta, perto do limite');
   });
 });
