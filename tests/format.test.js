@@ -12,6 +12,20 @@ describe('format', () => {
     expect(formatDate('2026-12-05')).toBe('05/12/2026');
   });
 
+  // A Date object shows its local date like a plain date does (#74).
+  it('shows a Date object as dd/mm/yyyy', () => {
+    expect(formatDate(new Date(2026, 11, 5))).toBe('05/12/2026');
+  });
+
+  it('shows the local date of a Date late at night, with zero-padded day and month', () => {
+    expect(formatDate(new Date(2027, 0, 9, 23, 59))).toBe('09/01/2027');
+  });
+
+  // Like any text that is not a date, an invalid Date is shown as it is, without throwing.
+  it('shows an invalid Date as its own text, without throwing', () => {
+    expect(formatDate(new Date('not a date'))).toBe('Invalid Date');
+  });
+
   it('takes the month of a date', () => {
     expect(monthOf('2026-12-05')).toBe('2026-12');
   });
