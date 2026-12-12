@@ -17,6 +17,7 @@ npm run build       # dist/, served by GitHub Pages
 ## How it is built
 
 - `src/app.js`: the side menu and the hash router. A new screen is one entry in `ROUTES` and one file in `src/views/`.
+- `src/html.js`: `escapeHtml`, the HTML safety every view uses.
 - `src/store.js`: categories, expenses and monthly goals per category in `localStorage`, seeded with sample data.
 - `src/goals.js`: goal arithmetic with no DOM (month spent, status ok / near / over, percentage, valid goals).
 - `src/views/`: one file per screen (Despesas, Categorias, Metas). Metas shows each goal with a progress bar and lets you set, change or remove a goal.
