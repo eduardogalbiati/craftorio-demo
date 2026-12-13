@@ -2,7 +2,10 @@
 
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
-export const formatMoney = (value) => money.format(Number(value) || 0);
+// A text with a comma is read as Brazilian: the comma is the decimal separator (12,50),
+// and then dots group the thousands (1.234,56), the same rule as validateExpense.
+export const formatMoney = (value) =>
+  money.format(Number(typeof value === 'string' && value.includes(',') ? value.replace(/\./g, '').replace(',', '.') : value) || 0);
 
 const pad2 = (n) => String(n).padStart(2, '0');
 

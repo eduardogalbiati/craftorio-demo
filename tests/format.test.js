@@ -8,6 +8,36 @@ describe('format', () => {
     expect(formatMoney('abc').replace(/\s/g, ' ')).toBe('R$ 0,00');
   });
 
+  // Text typed with a decimal comma, as people write it in Brazil, keeps its value.
+  it('formats a text with a decimal comma as its value in reais', () => {
+    expect(formatMoney('12,50').replace(/\s/g, ' ')).toBe('R$ 12,50');
+    expect(formatMoney('0,99').replace(/\s/g, ' ')).toBe('R$ 0,99');
+  });
+
+  it('still formats a text with a decimal point and a plain number', () => {
+    expect(formatMoney('12.50').replace(/\s/g, ' ')).toBe('R$ 12,50');
+    expect(formatMoney(12.5).replace(/\s/g, ' ')).toBe('R$ 12,50');
+  });
+
+  // With a comma, dots group the thousands, the same rule as validateExpense.
+  it('formats a text with thousands dots and a decimal comma', () => {
+    expect(formatMoney('1.234,56').replace(/\s/g, ' ')).toBe('R$ 1.234,56');
+    expect(formatMoney('1.234.567,89').replace(/\s/g, ' ')).toBe('R$ 1.234.567,89');
+  });
+
+  it('formats a negative text with a decimal comma', () => {
+    expect(formatMoney('-12,50').replace(/\s/g, ' ')).toBe('-R$ 12,50');
+  });
+
+  // A text with a comma is read as Brazilian, so the US format is not understood as such.
+  it('reads a US-formatted text with a comma by the Brazilian rule', () => {
+    expect(formatMoney('1,234.56').replace(/\s/g, ' ')).toBe('R$ 1,23');
+  });
+
+  it('shows a non-numeric text with a comma as zero', () => {
+    expect(formatMoney('abc,de').replace(/\s/g, ' ')).toBe('R$ 0,00');
+  });
+
   it('shows a plain date as dd/mm/yyyy', () => {
     expect(formatDate('2026-12-05')).toBe('05/12/2026');
   });
