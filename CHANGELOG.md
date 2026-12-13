@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 ### Fixed
 
 - Despesas: an amount typed with a decimal comma (`12,50`, `1.234,56`) is accepted instead of refused.
+- Format: `formatMoney` reads a text amount with a decimal comma (`"12,50"`, `"1.234,56"`) as that amount instead of R$ 0,00.
 
 ## [0.2.0] - 2026-12-06
 
