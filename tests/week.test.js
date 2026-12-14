@@ -65,6 +65,22 @@ describe('weekSummary', () => {
     const w = weekSummary(list, '2026-11-30');
     expect(w.total).toBe(5);
     expect(w.count).toBe(2);
+    const next = weekSummary(list, '2026-12-07');
+    expect(next.total).toBe(2);
+    expect(next.count).toBe(1);
+  });
+
+  it('the week ends on Sunday: Monday and Sunday count, the next Monday does not', () => {
+    const list = [exp('2026-11-29', 1), exp('2026-11-30', 2), exp('2026-12-06', 4), exp('2026-12-07', 8)];
+    const w = weekSummary(list, '2026-11-30');
+    expect(w.end).toBe('2026-12-06');
+    expect(w.total).toBe(6);
+    expect(w.count).toBe(2);
+  });
+
+  it('weekStart of Sunday 23:59 is that week Monday, not the next one', () => {
+    expect(weekStart(new Date(2026, 11, 6, 23, 59))).toBe('2026-11-30');
+    expect(weekStart(new Date(2027, 0, 3, 12))).toBe('2026-12-28');
   });
 
   it('an empty week is zero (R8)', () => {
