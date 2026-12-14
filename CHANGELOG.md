@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y
 
 - Categorias: each category shows the total spent in it across all months, in reais.
 - Categorias: the subtitle shows how many categories there are.
+- Relatórios: a new screen in the side menu shows a week's total (Monday to Sunday), how many expenses it has and the total per category, from the current week back to earlier ones.
 
 ### Changed
 
