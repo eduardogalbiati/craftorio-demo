@@ -20,7 +20,8 @@ npm run build       # dist/, served by GitHub Pages
 - `src/html.js`: `escapeHtml`, the HTML safety every view uses.
 - `src/store.js`: categories, expenses and monthly goals per category in `localStorage`, seeded with sample data.
 - `src/goals.js`: goal arithmetic with no DOM (month spent, status ok / near / over, percentage, valid goals).
-- `src/views/`: one file per screen (Despesas, Categorias, Metas). Metas shows each goal with a progress bar and lets you set, change or remove a goal.
+- `src/week.js`: week arithmetic with no DOM (a week runs Monday to Sunday on the local date; week summary: total, count, total per category).
+- `src/views/`: one file per screen (Despesas, Categorias, Metas, Relatórios). Metas shows each goal with a progress bar and lets you set, change or remove a goal. Relatórios shows one week's total, its number of expenses and the total per category, and moves between weeks.
 - `tests/`: one test file per module or screen.
 
 ## Flow
