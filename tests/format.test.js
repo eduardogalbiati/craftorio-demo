@@ -46,3 +46,7 @@ describe('format', () => {
     }
   });
 });
+
+it('monthOf takes a Date, by its local date (#78)', () => {
+  expect(monthOf(new Date(2026, 11, 5))).toBe('2026-12');
+});
