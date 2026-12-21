@@ -17,7 +17,7 @@ export function formatDate(iso) {
 }
 
 // '2026-12-05' → '2026-12'
-export const monthOf = (d) => (d instanceof Date ? `${d.getFullYear()}-${pad2(d.getMonth())}` : String(d).slice(0, 7));
+export const monthOf = (d) => (d instanceof Date ? `${d.getFullYear()}-${pad2(d.getMonth() + 1)}` : String(d).slice(0, 7));
 
 // '2026-12' → 'Dezembro de 2026': the month name with a capital first letter, then ' de ' and the year (team note)
 export function monthLabel(month) {
