@@ -30,6 +30,14 @@ describe('format', () => {
     expect(monthOf('2026-12-05')).toBe('2026-12');
   });
 
+  // A Date gives its month by the local date, as an ISO string does (#78).
+  it('takes the month of a Date object by its local date', () => {
+    expect(monthOf(new Date(2026, 11, 5))).toBe('2026-12');
+    expect(monthOf(new Date(2026, 0, 1))).toBe('2026-01');
+    // last local instant of the month stays in that month, whatever the time zone
+    expect(monthOf(new Date(2026, 11, 31, 23, 59, 59))).toBe('2026-12');
+  });
+
   // Shown under the screen titles: only the first letter is capitalized, "de" stays lowercase (#56).
   it('names the month as the screen headers show it, capitalized', () => {
     expect(monthLabel('2026-12')).toBe('Dezembro de 2026');
