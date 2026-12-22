@@ -2,6 +2,11 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/): one `## [x.y.z] - YYYY-MM-DD` section per release, with `### Added`, `### Changed` and `### Fixed` under it. The documents portal reads these headings.
 
+## [Unreleased]
+
+### Fixed
+- Dates: `monthOf` reads a `Date` object's month from its local date (`new Date(2026, 11, 5)` gives `2026-12`) instead of cutting its long text; strings give the same month as before (#78).
+
 ## [0.5.0] - 2026-12-14
 
 - O menu lateral ganha Relatórios, com total, quantidade e distribuição por categoria na semana.

@@ -16,8 +16,13 @@ export function formatDate(iso) {
   return d && m && y ? `${d}/${m}/${y}` : String(iso);
 }
 
-// '2026-12-05' → '2026-12'
-export const monthOf = (iso) => String(iso).slice(0, 7);
+// '2026-12-05' → '2026-12'; a Date object gives the month of its local date the same way (#78)
+export function monthOf(iso) {
+  if (iso instanceof Date && !Number.isNaN(iso.getTime())) {
+    return `${iso.getFullYear()}-${pad2(iso.getMonth() + 1)}`;
+  }
+  return String(iso).slice(0, 7);
+}
 
 // '2026-12' → 'Dezembro de 2026': the month name with a capital first letter, then ' de ' and the year (team note)
 export function monthLabel(month) {
